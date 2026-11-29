@@ -1,0 +1,138 @@
+# PAUL AI STUDIOS — Project Roadmap
+
+## 1. Product goal
+Build a local-first desktop 3D animation studio that helps a creator turn a story idea into a scripted, storyboarded, animated and rendered short film or episode. The first target is stylized, low-poly 3D cartoon animation. The project should grow in small, testable stages without breaking earlier work.
+
+## 2. Non-negotiable constraints
+- No paid services, subscriptions, hosted GPU notebooks, or cloud GPU rendering.
+- No external AI-provider APIs in the application. Engines communicate through internal code interfaces and versioned data contracts; these are not third-party APIs.
+- The application must run locally on the user's laptop and should be able to work offline after required software and assets have been downloaded.
+- The initial development target is a low-resource Windows 10 laptop with an Intel Core i3-6006U, 4 GB RAM and Intel HD Graphics 520. Performance must be measured, not assumed.
+- Default to low-poly assets, small scenes, modest preview resolution and conservative memory use.
+- Do not require a phone for development or operation.
+- Reuse open-source tools and assets only after checking their licenses and redistribution restrictions.
+- Keep rendering, voice and model backends replaceable so a future hardware upgrade does not require rewriting the studio.
+
+## 3. Reality check and first release scope
+The current laptop is not a realistic target for training a foundation model or running large text-to-video, image-generation or neural lip-sync models. Those are not promised features for the first release.
+
+The first working product will use procedural 3D construction, reusable character rigs, keyframe/viseme animation, structured story templates and lightweight offline utilities where they fit the hardware. This creates a real movie-making pipeline first. Optional local AI models may be evaluated later, one at a time, only after measuring memory, speed, compatibility and license terms.
+
+## 4. Build phases
+
+### Phase 0 — Project foundation and safety rails
+- Establish repository structure, project documentation and development rules.
+- Select a minimal toolchain after checking Windows compatibility and laptop performance.
+- Add configuration, logging, error handling, version information and a basic test command.
+- Define versioned project, character, scene, timeline and dialogue data formats.
+- Add sample project data and a small automated regression-test suite.
+**Exit check:** a clean checkout can be set up using documented steps, tests pass, and sample project data validates.
+
+### Phase 1 — Studio shell
+- Create the local application entry point and simple dashboard.
+- Add project create/open/save flows.
+- Add a project browser and settings page.
+- Keep the interface lightweight; avoid a large framework unless testing proves it is viable.
+**Exit check:** create, save, close and reopen a project without losing data.
+
+### Phase 2 — 3D viewport and graphics foundation
+- Build a minimal 3D viewport with a camera, lighting and simple geometry.
+- Test the actual Intel HD 520/browser graphics path before adding visual effects.
+- Add orbit, pan, zoom, selection and basic transform controls.
+- Provide a low-resource preview mode.
+**Exit check:** a simple scene opens and remains responsive on the target laptop.
+
+### Phase 3 — Character system
+- Start with a small library of original or properly licensed low-poly characters.
+- Support identity records, names, proportions, colors, clothing and reusable presets.
+- Store character definitions separately from scene placement.
+- Add a simple skeleton/rig only after the viewport baseline is stable.
+**Exit check:** the same saved character can be placed in two scenes with its identity and appearance intact.
+
+### Phase 4 — Animation system
+- Add timeline, tracks, keyframes and interpolation.
+- Support basic body movement, turns, walking/standing poses and facial expression states.
+- Use a simple viseme set for mouth shapes.
+- Keep animation data independent from the renderer.
+**Exit check:** a character performs a repeatable short action and the animation can be saved and reopened.
+
+### Phase 5 — Environment system
+- Create reusable low-poly locations and props.
+- Support scene layout, object placement, simple materials, lights and background settings.
+- Provide reusable environment presets.
+**Exit check:** a saved environment can be reused in another scene without duplicating its source definition.
+
+### Phase 6 — Story and screenplay tools
+- Accept a story premise and let the creator edit structured story beats, scenes and dialogue.
+- Begin with deterministic templates and rule-based assistance; do not label this as generative AI.
+- Add screenplay, character list, scene list and storyboard views.
+- Preserve creator edits and provide explicit regenerate/undo behavior if assistance is added.
+**Exit check:** a story can be represented as editable scenes and dialogue in a saved project.
+
+### Phase 7 — Dialogue and offline voice
+- Add dialogue records linked to characters and scene timeline events.
+- Evaluate lightweight offline text-to-speech options for Windows and the target hardware.
+- Keep generated audio optional; allow imported audio files.
+- Store voice settings and audio references in the project.
+**Exit check:** dialogue can be played or attached to a scene without requiring an online service.
+
+### Phase 8 — Lip-sync
+- Map dialogue timing or supplied audio timing to mouth visemes.
+- Start with manual timing and simple timing assistance.
+- Avoid neural video lip-sync models in the first release.
+**Exit check:** a speaking character can animate mouth shapes in sync with a short dialogue clip.
+
+### Phase 9 — Scene production
+- Connect story scenes, characters, environments, dialogue and animation.
+- Provide a scene checklist and a basic shot/camera setup.
+- Make scene generation explicit and reversible; never overwrite user work silently.
+**Exit check:** one complete scene can be assembled from saved project assets.
+
+### Phase 10 — Rendering and movie assembly
+- Render image sequences or short clips at conservative preview settings.
+- Evaluate a local video assembly tool only after checking installation size, compatibility and memory use.
+- Add output presets for vertical short-form and horizontal video.
+- Keep source scene data so a movie can be re-rendered.
+**Exit check:** export a short, playable animated clip locally.
+
+### Phase 11 — Integrated studio workflow
+- Connect the story, character, environment, animation, dialogue, scene and movie tools in one guided workflow.
+- Add progress indicators, validation and actionable error messages.
+- Add sample projects and a first-run tutorial.
+**Exit check:** a creator can go from a story idea to a short exported animation using the studio.
+
+### Phase 12 — Advanced capabilities (only after the core is stable)
+- Evaluate optional small local language models or other local models.
+- Consider additional rigs, procedural character variation, advanced lighting and effects.
+- Improve rendering performance and batch production.
+- Add episode/series continuity tools, character bibles and reusable locations.
+- Consider larger-model support only on hardware that can realistically run it; never make cloud inference a hidden requirement.
+
+## 5. Milestone order
+1. Repository foundation and tests.
+2. Local project create/save/open.
+3. First 3D viewport scene.
+4. First reusable character.
+5. First character animation.
+6. First reusable environment.
+7. First structured screenplay/storyboard.
+8. First dialogue playback.
+9. First viseme lip-sync.
+10. First complete animated scene.
+11. First locally exported short clip.
+12. Integrated studio workflow.
+
+## 6. Definition of done for every phase
+A phase is not complete just because code was added. It must have:
+- A working demonstration.
+- Tests for important behavior.
+- Updated documentation.
+- A sample project or reproducible test case where applicable.
+- A performance check on the target laptop.
+- No known regression in previously completed milestones.
+
+## 7. Out of scope for the initial release
+- Training a Pixar-scale or foundation video model from scratch.
+- Promising photorealistic or studio-grade neural text-to-video on 4 GB RAM.
+- Dependence on Kaggle, Colab, remote desktops, paid APIs or cloud GPUs.
+- Automatic access to copyrighted characters, voices or assets without permission.

@@ -39,12 +39,15 @@ py -3 -m paul_ai inspect-project projects/my-first-story
 ```
 
 ## Repository map
-- `src/paul_ai/` — application core, project/scene/character/animation data contracts
+- `src/paul_ai/` — application core, project/scene/character/animation/story/environment data contracts
 - `tests/` — regression tests
 - `docs/` — roadmap, architecture, and development rules
 - `projects/` — local story projects (not committed by default)
 - `assets/` — approved reusable assets
 - `exports/` — rendered output
+
+## Browser workspaces
+Open `studio/dashboard.html` for links to the Story Studio, Character Workshop, Scene Builder, and graphics hardware test. These are lightweight local HTML prototypes; no external AI APIs or runtime services are used.
 
 ## Scene builder prototype
 Open `studio/scene-builder.html` in a modern browser. It provides a lightweight software-projected 3D preview, camera orbit/zoom, add/delete cube objects, object position/size/color controls, and JSON scene import/export. This is an early editor prototype; it does not yet create rigged characters or render movie files.

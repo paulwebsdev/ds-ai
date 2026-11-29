@@ -81,8 +81,15 @@ def validate_project(data: dict[str, Any]) -> None:
         validate_environment(environment)
 
     scene_ids = _unique_ids(data["scenes"], "scene_id", "scene") if data["scenes"] else set()
+    character_ids = {c["character_id"] for c in characters}
+    environment_ids = {e["environment_id"] for e in environments}
     for scene in data["scenes"]:
         validate_scene(scene)
+        unknown_characters = set(scene["character_ids"]) - character_ids
+        if unknown_characters:
+            raise ValueError("Scene references unknown character IDs: " + ", ".join(sorted(unknown_characters)))
+        if scene["environment_id"] is not None and scene["environment_id"] not in environment_ids:
+            raise ValueError("Scene references unknown environment: " + str(scene["environment_id"]))
 
     tracks = data.get("animation_tracks", [])
     for track in tracks:
@@ -97,7 +104,6 @@ def validate_project(data: dict[str, Any]) -> None:
             raise ValueError("Project story requires a title.")
         if not isinstance(story.get("scenes", []), list):
             raise ValueError("Story scenes must be a list.")
-        character_ids = {c["character_id"] for c in characters}
         for beat in story.get("scenes", []):
             if not isinstance(beat, dict) or beat.get("act") not in (1, 2, 3):
                 raise ValueError("Every story beat must be an object with act 1, 2, or 3.")

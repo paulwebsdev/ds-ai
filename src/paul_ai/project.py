@@ -15,6 +15,7 @@ from .scene import validate_scene
 from .character import validate_character
 from .environment import validate_environment
 from .animation import validate_track
+from .rig import validate_rig, validate_pose
 
 
 def slugify(name: str) -> str:
@@ -36,6 +37,8 @@ def new_project(name: str) -> dict[str, Any]:
         "environments": [],
         "scenes": [],
         "animation_tracks": [],
+        "rigs": [],
+        "poses": [],
         "audio_cues": [],
         "assets": [],
         "export": {"width": 1280, "height": 720, "fps": 24, "format": "mp4"},
@@ -65,7 +68,7 @@ def validate_project(data: dict[str, Any]) -> None:
         raise ValueError("Project settings must be an object and scenes must be a list.")
 
     # Collections added after v1's first release are optional when loading older projects.
-    for key in ("characters", "environments", "animation_tracks", "audio_cues", "assets"):
+    for key in ("characters", "environments", "animation_tracks", "rigs", "poses", "audio_cues", "assets"):
         if key in data and not isinstance(data[key], list):
             raise ValueError(f"Project {key} must be a list.")
     if "story" in data and data["story"] is not None and not isinstance(data["story"], dict):
@@ -90,6 +93,18 @@ def validate_project(data: dict[str, Any]) -> None:
             raise ValueError("Scene references unknown character IDs: " + ", ".join(sorted(unknown_characters)))
         if scene["environment_id"] is not None and scene["environment_id"] not in environment_ids:
             raise ValueError("Scene references unknown environment: " + str(scene["environment_id"]))
+
+    rigs = data.get("rigs", [])
+    rig_ids = _unique_ids(rigs, "rig_id", "rig") if rigs else set()
+    for rig in rigs:
+        validate_rig(rig)
+        if rig["character_id"] not in character_ids:
+            raise ValueError("Rig references unknown character: " + str(rig["character_id"]))
+    for pose in data.get("poses", []):
+        if pose.get("rig_id") not in rig_ids:
+            raise ValueError("Pose references unknown rig: " + str(pose.get("rig_id")))
+        rig = next(item for item in rigs if item["rig_id"] == pose["rig_id"])
+        validate_pose(rig, pose)
 
     tracks = data.get("animation_tracks", [])
     for track in tracks:

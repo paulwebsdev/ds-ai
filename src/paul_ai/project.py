@@ -11,6 +11,7 @@ from typing import Any
 
 from . import PROJECT_FORMAT_VERSION
 from .config import DEFAULT_SETTINGS
+from .scene import validate_scene
 
 
 def slugify(name: str) -> str:
@@ -40,6 +41,10 @@ def validate_project(data: dict[str, Any]) -> None:
         raise ValueError(f"Unsupported project format version: {data['format_version']}")
     if not isinstance(data["settings"], dict) or not isinstance(data["scenes"], list):
         raise ValueError("Project settings must be an object and scenes must be a list.")
+    for scene in data["scenes"]:
+        if not isinstance(scene, dict):
+            raise ValueError("Every scene must be an object.")
+        validate_scene(scene)
 
 
 def save_project(folder: str | Path, data: dict[str, Any]) -> Path:

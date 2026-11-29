@@ -39,7 +39,7 @@ py -3 -m paul_ai inspect-project projects/my-first-story
 ```
 
 ## Repository map
-- `src/paul_ai/` — application core, project/scene/character/animation/story/environment data contracts
+- `src/paul_ai/` — application core, project/scene/character/rig/pose/animation/story/environment data contracts
 - `tests/` — regression tests
 - `docs/` — roadmap, architecture, and development rules
 - `projects/` — local story projects (not committed by default)
@@ -54,6 +54,9 @@ Open `studio/project-workspace.html`. Import story, character, environment, scen
 
 ## Scene builder prototype
 Open `studio/scene-builder.html` in a modern browser. It provides a lightweight software-projected 3D preview, camera orbit/zoom, add/delete cube objects, object position/size/color controls, and JSON scene import/export. This is an early editor prototype; it does not yet create rigged characters or render movie files.
+
+## Rig Workshop
+Open `studio/rig-workshop.html` to create a 20-bone humanoid skeleton, link it to a character ID, pose joints, and export rig + pose JSON. Import that JSON into Project Workspace. This is rig metadata and a skeleton preview; mesh skinning and 3D deformation are not implemented yet.
 
 ## Animation timeline
 Open `studio/timeline.html` to create keyframe tracks for transforms, expressions and visemes, then export timeline JSON. The current preview advances the timeline clock; it does not yet animate a rigged character.

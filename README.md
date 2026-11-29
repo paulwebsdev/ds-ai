@@ -39,12 +39,15 @@ py -3 -m paul_ai inspect-project projects/my-first-story
 ```
 
 ## Repository map
-- `src/paul_ai/` — application core and internal interfaces
+- `src/paul_ai/` — application core, project/scene/character/animation data contracts
 - `tests/` — regression tests
 - `docs/` — roadmap, architecture, and development rules
 - `projects/` — local story projects (not committed by default)
 - `assets/` — approved reusable assets
 - `exports/` — rendered output
+
+## Scene builder prototype
+Open `studio/scene-builder.html` in a modern browser. It provides a lightweight software-projected 3D preview, camera orbit/zoom, add/delete cube objects, object position/size/color controls, and JSON scene import/export. This is an early editor prototype; it does not yet create rigged characters or render movie files.
 
 ## Graphics hardware test
 Open `studio/index.html` directly in a modern browser while online or offline. It uses built-in WebGL and no external libraries. Check that the cube rotates and note the approximate FPS shown below the preview.

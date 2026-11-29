@@ -7,19 +7,25 @@ from paul_ai.project import new_project, validate_project
 from paul_ai.character import new_character
 from paul_ai.environment import new_environment
 from paul_ai.animation import new_track, add_keyframe
+from paul_ai.rig import new_humanoid_rig, new_pose
 
 
 class ProjectBundleTests(unittest.TestCase):
     def test_new_project_has_all_pipeline_collections(self):
         project = new_project("Pilot Film")
         validate_project(project)
-        for key in ("characters", "environments", "scenes", "animation_tracks", "audio_cues", "assets", "export"):
+        for key in ("characters", "environments", "scenes", "animation_tracks", "rigs", "poses", "audio_cues", "assets", "export"):
             self.assertIn(key, project)
 
     def test_validates_character_and_environment_collections(self):
         project = new_project("Pilot")
         project["characters"].append(new_character("Amara"))
         project["environments"].append(new_environment("Moonlit village"))
+        character = new_character("Amara")
+        project["characters"].append(character)
+        rig = new_humanoid_rig(character["character_id"])
+        project["rigs"].append(rig)
+        project["poses"].append(new_pose(rig))
         validate_project(project)
 
     def test_rejects_duplicate_character_ids(self):

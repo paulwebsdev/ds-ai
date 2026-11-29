@@ -47,7 +47,10 @@ py -3 -m paul_ai inspect-project projects/my-first-story
 - `exports/` — rendered output
 
 ## Browser workspaces
-Open `studio/dashboard.html` for links to the Story Studio, Character Workshop, Scene Builder, and graphics hardware test. These are lightweight local HTML prototypes; no external AI APIs or runtime services are used.
+Open `studio/dashboard.html` for all creative workspaces. Start with Project Workspace to combine the individual JSON exports into one portable `.paulfilm.json` project bundle. The browser tools are lightweight local HTML prototypes; no external AI APIs or runtime services are used.
+
+## Integrated project workspace
+Open `studio/project-workspace.html`. Import story, character, environment, scene, animation-track and audio-cue JSON exported by the other workspaces, then export one project bundle. The Python project validator checks IDs and important cross-references. The browser workspace does not upload data and does not yet render a movie.
 
 ## Scene builder prototype
 Open `studio/scene-builder.html` in a modern browser. It provides a lightweight software-projected 3D preview, camera orbit/zoom, add/delete cube objects, object position/size/color controls, and JSON scene import/export. This is an early editor prototype; it does not yet create rigged characters or render movie files.

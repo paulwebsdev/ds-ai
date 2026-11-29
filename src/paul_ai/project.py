@@ -100,6 +100,9 @@ def validate_project(data: dict[str, Any]) -> None:
         validate_rig(rig)
         if rig["character_id"] not in character_ids:
             raise ValueError("Rig references unknown character: " + str(rig["character_id"]))
+    for character in characters:
+        if character.get("rig_id") is not None and character["rig_id"] not in rig_ids:
+            raise ValueError("Character references unknown rig: " + str(character["rig_id"]))
     for pose in data.get("poses", []):
         if pose.get("rig_id") not in rig_ids:
             raise ValueError("Pose references unknown rig: " + str(pose.get("rig_id")))

@@ -78,6 +78,7 @@ The first schemas should be small and explicitly versioned. Exact fields will be
 
 - Project: project id, title, schema version, settings, asset references and ordered scenes.
 - Character: stable character id, display name, appearance parameters, rig reference, voice profile reference and metadata.
+- Rig/pose: a hierarchical humanoid bone tree, local rest transforms, and named joint rotations; renderer-independent so a future mesh skinning layer can consume it.
 - Environment: stable environment id, object/prop references, lighting and background settings.
 - Scene: stable scene id, duration, environment reference, character placements, shots, dialogue and animation references.
 - Timeline: timebase, duration, tracks and typed events/keyframes.

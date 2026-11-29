@@ -1,6 +1,10 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+# Make the src-layout package importable without installing dependencies.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from paul_ai.project import load_project, new_project, save_project, slugify, validate_project
 

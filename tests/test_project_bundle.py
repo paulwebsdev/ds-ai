@@ -25,8 +25,17 @@ class ProjectBundleTests(unittest.TestCase):
         project["characters"].append(character)
         rig = new_humanoid_rig(character["character_id"])
         project["rigs"].append(rig)
+        character["rig_id"] = rig["rig_id"]
         project["poses"].append(new_pose(rig))
         validate_project(project)
+
+    def test_rejects_character_with_unknown_rig(self):
+        project = new_project("Pilot")
+        character = new_character("Amara")
+        character["rig_id"] = "missing-rig"
+        project["characters"].append(character)
+        with self.assertRaisesRegex(ValueError, "unknown rig"):
+            validate_project(project)
 
     def test_rejects_duplicate_character_ids(self):
         project = new_project("Pilot")

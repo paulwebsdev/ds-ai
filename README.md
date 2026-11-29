@@ -11,7 +11,7 @@ A local-first toolkit for creating lightweight 3D animated stories and short fil
 - Existing project files must remain readable as the format evolves.
 
 ## Current milestone
-**Phase 0 — Foundation.** The repository contains a dependency-free Python core, project-file format, command-line entry point, and automated tests. The 3D renderer is deliberately not added until this foundation passes on the target laptop.
+**Early prototype milestone.** The repository now contains a dependency-free Python core, data contracts, browser-based creative workspaces, and automated regression tests. Hardware testing and integration into a true 3D rendering/animation pipeline remain outstanding.
 
 ## Requirements
 - Python 3.10 or newer
@@ -51,6 +51,9 @@ Open `studio/dashboard.html` for links to the Story Studio, Character Workshop, 
 
 ## Scene builder prototype
 Open `studio/scene-builder.html` in a modern browser. It provides a lightweight software-projected 3D preview, camera orbit/zoom, add/delete cube objects, object position/size/color controls, and JSON scene import/export. This is an early editor prototype; it does not yet create rigged characters or render movie files.
+
+## Animation timeline
+Open `studio/timeline.html` to create keyframe tracks for transforms, expressions and visemes, then export timeline JSON. The current preview advances the timeline clock; it does not yet animate a rigged character.
 
 ## Graphics hardware test
 Open `studio/index.html` directly in a modern browser while online or offline. It uses built-in WebGL and no external libraries. Check that the cube rotates and note the approximate FPS shown below the preview.

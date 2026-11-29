@@ -1,0 +1,48 @@
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from paul_ai.project import new_project, validate_project
+from paul_ai.character import new_character
+from paul_ai.environment import new_environment
+from paul_ai.animation import new_track, add_keyframe
+
+
+class ProjectBundleTests(unittest.TestCase):
+    def test_new_project_has_all_pipeline_collections(self):
+        project = new_project("Pilot Film")
+        validate_project(project)
+        for key in ("characters", "environments", "scenes", "animation_tracks", "audio_cues", "assets", "export"):
+            self.assertIn(key, project)
+
+    def test_validates_character_and_environment_collections(self):
+        project = new_project("Pilot")
+        project["characters"].append(new_character("Amara"))
+        project["environments"].append(new_environment("Moonlit village"))
+        validate_project(project)
+
+    def test_rejects_duplicate_character_ids(self):
+        project = new_project("Pilot")
+        character = new_character("Amara")
+        project["characters"] = [character, dict(character)]
+        with self.assertRaisesRegex(ValueError, "Duplicate character ID"):
+            validate_project(project)
+
+    def test_rejects_animation_track_with_unknown_target(self):
+        project = new_project("Pilot")
+        track = new_track("missing-character", "position")
+        add_keyframe(track, 0, [0, 0, 0])
+        project["animation_tracks"].append(track)
+        with self.assertRaisesRegex(ValueError, "unknown target"):
+            validate_project(project)
+
+    def test_accepts_legacy_v1_project_shape(self):
+        project = new_project("Legacy")
+        for key in ("story", "characters", "environments", "animation_tracks", "audio_cues", "assets", "export"):
+            project.pop(key)
+        validate_project(project)
+
+
+if __name__ == "__main__":
+    unittest.main()

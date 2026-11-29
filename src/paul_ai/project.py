@@ -1,4 +1,4 @@
-"""Versioned project file operations using only the Python standard library."""
+"""Versioned project bundle operations using only the Python standard library."""
 from __future__ import annotations
 
 import json
@@ -12,6 +12,9 @@ from typing import Any
 from . import PROJECT_FORMAT_VERSION
 from .config import DEFAULT_SETTINGS
 from .scene import validate_scene
+from .character import validate_character
+from .environment import validate_environment
+from .animation import validate_track
 
 
 def slugify(name: str) -> str:
@@ -28,8 +31,27 @@ def new_project(name: str) -> dict[str, Any]:
         "created_at": now,
         "updated_at": now,
         "settings": dict(DEFAULT_SETTINGS),
+        "story": None,
+        "characters": [],
+        "environments": [],
         "scenes": [],
+        "animation_tracks": [],
+        "audio_cues": [],
+        "assets": [],
+        "export": {"width": 1280, "height": 720, "fps": 24, "format": "mp4"},
     }
+
+
+def _unique_ids(items: list[dict[str, Any]], key: str, label: str) -> set[str]:
+    found: set[str] = set()
+    for item in items:
+        value = item.get(key)
+        if not isinstance(value, str) or not value:
+            raise ValueError(f"Every {label} requires a non-empty {key}.")
+        if value in found:
+            raise ValueError(f"Duplicate {label} ID: {value}")
+        found.add(value)
+    return found
 
 
 def validate_project(data: dict[str, Any]) -> None:
@@ -41,10 +63,47 @@ def validate_project(data: dict[str, Any]) -> None:
         raise ValueError(f"Unsupported project format version: {data['format_version']}")
     if not isinstance(data["settings"], dict) or not isinstance(data["scenes"], list):
         raise ValueError("Project settings must be an object and scenes must be a list.")
+
+    # Collections added after v1's first release are optional when loading older projects.
+    for key in ("characters", "environments", "animation_tracks", "audio_cues", "assets"):
+        if key in data and not isinstance(data[key], list):
+            raise ValueError(f"Project {key} must be a list.")
+    if "story" in data and data["story"] is not None and not isinstance(data["story"], dict):
+        raise ValueError("Project story must be an object or null.")
+
+    characters = data.get("characters", [])
+    environments = data.get("environments", [])
+    _unique_ids(characters, "character_id", "character")
+    _unique_ids(environments, "environment_id", "environment")
+    for character in characters:
+        validate_character(character)
+    for environment in environments:
+        validate_environment(environment)
+
+    scene_ids = _unique_ids(data["scenes"], "scene_id", "scene") if data["scenes"] else set()
     for scene in data["scenes"]:
-        if not isinstance(scene, dict):
-            raise ValueError("Every scene must be an object.")
         validate_scene(scene)
+
+    tracks = data.get("animation_tracks", [])
+    for track in tracks:
+        validate_track(track)
+        target = track["target_id"]
+        if target not in scene_ids and target not in {c["character_id"] for c in characters}:
+            raise ValueError(f"Animation track references unknown target: {target}")
+
+    story = data.get("story")
+    if story is not None:
+        if not isinstance(story.get("title"), str) or not story["title"].strip():
+            raise ValueError("Project story requires a title.")
+        if not isinstance(story.get("scenes", []), list):
+            raise ValueError("Story scenes must be a list.")
+        character_ids = {c["character_id"] for c in characters}
+        for beat in story.get("scenes", []):
+            if not isinstance(beat, dict) or beat.get("act") not in (1, 2, 3):
+                raise ValueError("Every story beat must be an object with act 1, 2, or 3.")
+            for line in beat.get("dialogue", []):
+                if line.get("character_id") not in character_ids:
+                    raise ValueError("Story dialogue references a character not in this project.")
 
 
 def save_project(folder: str | Path, data: dict[str, Any]) -> Path:

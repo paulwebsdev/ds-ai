@@ -108,7 +108,13 @@ The first working product will use procedural 3D construction, reusable characte
 - Add episode/series continuity tools, character bibles and reusable locations.
 - Consider larger-model support only on hardware that can realistically run it; never make cloud inference a hidden requirement.
 
-## 5. Milestone order
+## 5. Current implementation notes
+- Project Workspace combines exported story, character, environment, scene, animation-track and audio-cue JSON into one portable `.paulfilm.json` bundle in the browser. It does not upload files.
+- The Python project contract includes these pipeline collections and validates unique character/environment/scene IDs plus scene-to-character/environment and animation-to-target references.
+- Existing v1 projects that predate the new optional collections remain loadable. The format version remains unchanged because the additions are optional and backward-compatible.
+- The browser workspace is an integration prototype, not yet a full renderable movie. Native file save/load and a complete renderer remain future work.
+
+## 6. Milestone order
 1. Repository foundation and tests.
 2. Local project create/save/open.
 3. First 3D viewport scene.
@@ -122,7 +128,7 @@ The first working product will use procedural 3D construction, reusable characte
 11. First locally exported short clip.
 12. Integrated studio workflow.
 
-## 6. Definition of done for every phase
+## 7. Definition of done for every phase
 A phase is not complete just because code was added. It must have:
 - A working demonstration.
 - Tests for important behavior.
@@ -131,7 +137,7 @@ A phase is not complete just because code was added. It must have:
 - A performance check on the target laptop.
 - No known regression in previously completed milestones.
 
-## 7. Out of scope for the initial release
+## 8. Out of scope for the initial release
 - Training a Pixar-scale or foundation video model from scratch.
 - Promising photorealistic or studio-grade neural text-to-video on 4 GB RAM.
 - Dependence on Kaggle, Colab, remote desktops, paid APIs or cloud GPUs.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Workspace · PAUL AI STUDIOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1018;color:#edf2fa;font:15px system-ui,Segoe UI,sans-serif}header{padding:28px 6vw;background:#142236;border-bottom:1px solid #30445c}h1{margin:0;font-size:clamp(26px,4vw,42px)}p{color:#afc0d4;line-height:1.55}.wrap{max-width:1050px;margin:auto;padding:24px 18px}.panel{background:#141e2c;border:1px solid #2b3b51;border-radius:12px;padding:18px;margin:14px 0}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}input,button{font:inherit;border-radius:8px;padding:11px 13px;border:1px solid #3b506a;background:#0d1724;color:#eef5ff}input[type=text]{flex:1;min-width:210px}button{cursor:pointer;background:#245273;border-color:#397ba3}button.secondary{background:#263446}button:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.slot{padding:12px;border:1px dashed #435872;border-radius:9px;color:#b8c8da}.slot strong{display:block;color:#e9f2ff;margin-bottom:5px}.good{color:#8fe0b4}.bad{color:#ff9e9e}small{color:#91a4ba}a{color:#9fc7ed}
+</style></head><body><header><a href="dashboard.html">← Studio dashboard</a><h1>Project Workspace</h1><p>Bring your story, characters, environments, scenes, animation and audio metadata together in one portable project file. Everything is processed in this browser; files stay on your device until you export them.</p></header>
+<main class="wrap">
+<section class="panel"><h2>1. Project details</h2><div class="row"><input id="name" type="text" value="My First Film" aria-label="Project name"><button id="new">New project</button><button id="export">Export project JSON</button><label class="secondary" style="padding:11px;border-radius:8px;cursor:pointer">Import project <input id="projectFile" type="file" accept=".json,application/json" hidden></label></div><p id="status" aria-live="polite">Create a project, then import data from the other workspaces.</p></section>
+<section class="panel"><h2>2. Add workspace data</h2><p>Import the JSON exports created by the individual studios. You can add multiple characters, environments, scenes and animation tracks.</p><div class="grid" id="slots">
+<div class="slot"><strong>Story</strong><input data-kind="story" type="file" accept=".json,application/json"></div>
+<div class="slot"><strong>Character</strong><input data-kind="characters" type="file" accept=".json,application/json"></div>
+<div class="slot"><strong>Environment</strong><input data-kind="environments" type="file" accept=".json,application/json"></div>
+<div class="slot"><strong>Scene</strong><input data-kind="scenes" type="file" accept=".json,application/json"></div>
+<div class="slot"><strong>Animation track</strong><input data-kind="animation_tracks" type="file" accept=".json,application/json"></div>
+<div class="slot"><strong>Audio cues / metadata</strong><input data-kind="audio_cues" type="file" accept=".json,application/json"></div>
+</div></section>
+<section class="panel"><h2>3. Project contents</h2><div class="grid" id="summary"></div><p><small>Project bundle format v1 · no external API · no upload · JSON only</small></p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const makeId=()=>crypto.randomUUID?crypto.randomUUID():'project-'+Date.now()+'-'+Math.random().toString(16).slice(2);
+const blank=()=>({format_version:1,project_id:makeId(),name:'My First Film',created_at:new Date().toISOString(),updated_at:new Date().toISOString(),settings:{},story:null,characters:[],environments:[],scenes:[],animation_tracks:[],audio_cues:[],assets:[],export:{width:1280,height:720,fps:24,format:'mp4'}});
+let project=blank();
+function say(message,ok=true){$('#status').textContent=message;$('#status').className=ok?'good':'bad'}
+function render(){const labels=[['story','Story'],['characters','Characters'],['environments','Environments'],['scenes','Scenes'],['animation_tracks','Animation tracks'],['audio_cues','Audio cues'],['assets','Assets']];$('#summary').innerHTML=labels.map(([k,l])=>'<div class="slot"><strong>'+l+'</strong>'+(Array.isArray(project[k])?project[k].length:(project[k]?1:0))+' item(s)</div>').join('');$('#name').value=project.name||'Untitled Project'}
+function parsePayload(kind,data){if(kind==='story'){if(!data||!Array.isArray(data.scenes))throw Error('Story JSON is missing its scenes array.');project.story=data;return 'Story imported.'}
+const key=kind==='characters'?'character_id':kind==='environments'?'environment_id':kind==='scenes'?'scene_id':null;
+if(kind==='audio_cues'){const list=Array.isArray(data)?data:(data.cues||data.audio_cues);if(!Array.isArray(list))throw Error('Expected an array or an object containing cues.');project.audio_cues.push(...list);return list.length+' audio cue(s) imported.'}
+if(kind==='animation_tracks'){const list=Array.isArray(data)?data:(data.tracks||[data]);if(!Array.isArray(list))throw Error('Invalid animation track data.');project.animation_tracks.push(...list);return list.length+' animation track(s) imported.'}
+const list=Array.isArray(data)?data:[data];if(!key)throw Error('Unknown data type.');for(const item of list){if(!item||typeof item!=='object'||!item[key])throw Error('Imported item is missing '+key+'.');if(project[kind].some(x=>x[key]===item[key]))throw Error('Duplicate ID: '+item[key]);project[kind].push(item)}return list.length+' item(s) imported.'}
+async function readFile(file,kind){try{const data=JSON.parse(await file.text());const message=parsePayload(kind,data);render();say(message)}catch(e){say(e.message,false)}}
+$('#new').onclick=()=>{project=blank();$('#name').value=project.name;render();say('New empty project created.')};
+$('#name').oninput=()=>project.name=$('#name').value.trim()||'Untitled Project';
+$('#export').onclick=()=>{project.name=$('#name').value.trim()||'Untitled Project';project.updated_at=new Date().toISOString();const blob=new Blob([JSON.stringify(project,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(project.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'film')+'.paulfilm.json';a.click();URL.revokeObjectURL(url);say('Project exported. Keep this file as your editable project backup.')};
+$('#projectFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.format_version!==1||!data.project_id||!Array.isArray(data.scenes))throw Error('This is not a supported PAUL AI project file.');project=data;render();say('Project loaded successfully.')}catch(err){say(err.message,false)}e.target.value=''};
+document.querySelectorAll('[data-kind]').forEach(input=>input.addEventListener('change',e=>{const f=e.target.files[0];if(f)readFile(f,e.target.dataset.kind);e.target.value=''}));
+render();
+</script></body></html>

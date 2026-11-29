@@ -1,0 +1,47 @@
+# PAUL AI STUDIOS
+
+A local-first toolkit for creating lightweight 3D animated stories and short films.
+
+## Project principles
+- No paid AI APIs, subscriptions, cloud GPU, Kaggle, or Colab.
+- The application runs locally; internet is needed only to obtain approved software/assets.
+- Low-resource mode is the default and targets modest Windows laptops.
+- Start with procedural 3D scenes, reusable characters, deterministic animation, and structured story data. Neural text-to-video is not part of the first milestone.
+- Every engine communicates through versioned internal data contracts.
+- Existing project files must remain readable as the format evolves.
+
+## Current milestone
+**Phase 0 — Foundation.** The repository contains a dependency-free Python core, project-file format, command-line entry point, and automated tests. The 3D renderer is deliberately not added until this foundation passes on the target laptop.
+
+## Requirements
+- Python 3.10 or newer
+- Windows 10, Linux, or macOS
+- No third-party Python packages required for the foundation
+
+## Run on Windows
+Open Command Prompt in this folder:
+
+```bat
+py -3 --version
+py -3 -m unittest discover -s tests -v
+py -3 -m paul_ai --help
+```
+
+If the Python launcher is unavailable, install Python 3.10+ from the official Python website and enable the launcher during setup.
+
+## Create a project
+```bat
+py -3 -m paul_ai create-project "My First Story" --output projects
+py -3 -m paul_ai inspect-project projects/my-first-story
+```
+
+## Repository map
+- `src/paul_ai/` — application core and internal interfaces
+- `tests/` — regression tests
+- `docs/` — roadmap, architecture, and development rules
+- `projects/` — local story projects (not committed by default)
+- `assets/` — approved reusable assets
+- `exports/` — rendered output
+
+## Current limitations
+This foundation does not yet generate AI images, neural video, voices, or finished films. The first graphics milestone will be a small procedural 3D scene, with performance measured on the actual laptop before heavier components are selected.

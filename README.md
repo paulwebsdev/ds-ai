@@ -23,6 +23,7 @@ Open Command Prompt in this folder:
 
 ```bat
 py -3 --version
+set PYTHONPATH=src
 py -3 -m unittest discover -s tests -v
 py -3 -m paul_ai --help
 ```

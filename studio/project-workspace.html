@@ -18,7 +18,7 @@
 <script>
 const $=s=>document.querySelector(s);
 const makeId=()=>crypto.randomUUID?crypto.randomUUID():'project-'+Date.now()+'-'+Math.random().toString(16).slice(2);
-const blank=()=>({format_version:1,project_id:makeId(),name:'My First Film',created_at:new Date().toISOString(),updated_at:new Date().toISOString(),settings:{},story:null,characters:[],environments:[],scenes:[],animation_tracks:[],audio_cues:[],assets:[],export:{width:1280,height:720,fps:24,format:'mp4'}});
+const blank=()=>({format_version:1,project_id:makeId(),name:'My First Film',created_at:new Date().toISOString(),updated_at:new Date().toISOString(),settings:{},story:null,characters:[],environments:[],scenes:[],animation_tracks:[],rigs:[],poses:[],audio_cues:[],assets:[],export:{width:1280,height:720,fps:24,format:'mp4'}});
 let project=blank();
 function say(message,ok=true){$('#status').textContent=message;$('#status').className=ok?'good':'bad'}
 function render(){const labels=[['story','Story'],['characters','Characters'],['environments','Environments'],['scenes','Scenes'],['animation_tracks','Animation tracks'],['rigs','Rigs'],['poses','Poses'],['audio_cues','Audio cues'],['assets','Assets']];$('#summary').innerHTML=labels.map(([k,l])=>'<div class="slot"><strong>'+l+'</strong>'+(Array.isArray(project[k])?project[k].length:(project[k]?1:0))+' item(s)</div>').join('');$('#name').value=project.name||'Untitled Project'}

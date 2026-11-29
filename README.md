@@ -26,6 +26,8 @@ py -3 --version
 set PYTHONPATH=src
 py -3 -m unittest discover -s tests -v
 py -3 -m paul_ai --help
+py -3 -m paul_ai add-scene projects/my-first-story "Opening Scene" --duration 15
+py -3 -m paul_ai list-scenes projects/my-first-story
 ```
 
 If the Python launcher is unavailable, install Python 3.10+ from the official Python website and enable the launcher during setup.
@@ -43,6 +45,9 @@ py -3 -m paul_ai inspect-project projects/my-first-story
 - `projects/` — local story projects (not committed by default)
 - `assets/` — approved reusable assets
 - `exports/` — rendered output
+
+## Graphics hardware test
+Open `studio/index.html` directly in a modern browser while online or offline. It uses built-in WebGL and no external libraries. Check that the cube rotates and note the approximate FPS shown below the preview.
 
 ## Current limitations
 This foundation does not yet generate AI images, neural video, voices, or finished films. The first graphics milestone will be a small procedural 3D scene, with performance measured on the actual laptop before heavier components are selected.

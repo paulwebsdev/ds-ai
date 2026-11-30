@@ -67,8 +67,11 @@ Open `studio/rig-workshop.html` to create a 20-bone humanoid skeleton, link it t
 ## Animation timeline
 Open `studio/timeline.html` to create keyframe tracks for transforms, expressions and visemes, then export timeline JSON. The current preview advances the timeline clock; it does not yet animate a rigged character.
 
+## Animation Studio (Phase 4)
+Open `studio/animation-studio.html` to preview repeatable idle, walk, run, wave and turn actions on a lightweight articulated 2D skeleton. Edit joint-rotation keyframes, scrub or play the action, and export/import `.paulanim.json` files. The Python animation engine evaluates numeric, vector, step and smooth keyframes and provides reusable action presets. These tracks are renderer-independent and can be imported into Project Workspace. This is a 2D skeleton preview; rig-to-3D-mesh deformation and final movie rendering are not implemented yet.
+
 ## Graphics hardware test
 Open `studio/index.html` directly in a modern browser while online or offline. It uses built-in WebGL and no external libraries. Check that the cube rotates and note the approximate FPS shown below the preview.
 
 ## Current limitations
-This foundation does not yet generate AI images, neural video, voices, or finished films. The first procedural WebGL2 character preview is now in place, but performance must still be measured on the actual laptop. Rig-to-mesh skinning, joint-driven deformation, animation playback and movie export remain unfinished.
+This foundation does not yet generate AI images, neural video, voices, or finished films. The first procedural WebGL2 character preview is now in place, but performance must still be measured on the actual laptop. Rig-to-mesh skinning, joint-driven 3D deformation and movie export remain unfinished. The Phase 4 Animation Studio now plays and edits repeatable actions on a 2D skeleton preview.

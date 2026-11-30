@@ -33,7 +33,7 @@ The first working product will use procedural 3D construction, reusable characte
 - Add project create/open/save flows.
 - Add a project browser and settings page.
 - Keep the interface lightweight; avoid a large framework unless testing proves it is viable.
-**Exit check:** create, save, close and reopen a project without losing data.
+**Implementation:** Local Studio Shell at `studio/app.html` now provides project creation, browser-local IndexedDB storage, project browsing, open/close, JSON import/export backups, bulk backup export and persistent studio settings.\n**Exit check:** create, save, close and reopen a project without losing data on the target laptop. Code is in place; the real-device browser test is still required before marking Phase 1 fully complete.
 
 ### Phase 2 — 3D viewport and graphics foundation
 - Build a minimal 3D viewport with a camera, lighting and simple geometry.
@@ -108,7 +108,7 @@ The first working product will use procedural 3D construction, reusable characte
 - Add episode/series continuity tools, character bibles and reusable locations.
 - Consider larger-model support only on hardware that can realistically run it; never make cloud inference a hidden requirement.
 
-## 5. Current implementation notes
+## 5. Current implementation notes\n- Phase 1 Studio Shell is implemented in `studio/app.html`. It stores project bundles and settings in browser IndexedDB, supports create/open/close, project browsing, import/export and all-project backup. It is a browser-local app shell, not a packaged Windows installer. Browser storage is tied to the browser/device profile; users should keep exported backups. Target-laptop verification remains outstanding.
 - Project Workspace combines exported story, character, environment, scene, animation-track and audio-cue JSON into one portable `.paulfilm.json` bundle in the browser. It does not upload files.
 - The Python project contract includes these pipeline collections and validates unique character/environment/scene IDs plus scene-to-character/environment and animation-to-target references.
 - Existing v1 projects that predate the new optional collections remain loadable. The format version remains unchanged because the additions are optional and backward-compatible.

@@ -90,6 +90,10 @@ The first working product will use procedural 3D construction, reusable characte
 - Store voice settings and audio references in the project.
 **Exit check:** dialogue can be played or attached to a scene without requiring an online service.
 
+**Implementation:** `studio/voice-studio.html` imports dialogue from screenplay JSON, previews voices exposed by the browser's installed speech system, and exports versioned `.paulvoice.json` jobs plus audio cue metadata. `tools/render-voices.ps1` uses Windows `System.Speech` to generate local WAV files from a job without external APIs. `src/paul_ai/audio.py` now defines voice-profile and audio-cue contracts, with regression tests.
+**Limitations:** this is basic system text-to-speech, not cinematic voice acting. Browser preview is not guaranteed offline, Windows voice availability varies, and the actual PowerShell renderer still needs testing on the target Lenovo. Emotion is retained as metadata and does not guarantee expressive delivery. WAV files are generated separately and are not embedded in the project JSON.
+**Exit check:** import screenplay dialogue, preview a local voice, render WAV clips with the Windows script, play the WAVs, and attach their references to a project.
+
 ### Phase 8 — Lip-sync
 - Map dialogue timing or supplied audio timing to mouth visemes.
 - Start with manual timing and simple timing assistance.

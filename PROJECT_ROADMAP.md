@@ -184,3 +184,14 @@ A phase is not complete just because code was added. It must have:
 
 **Implementation:** `studio/frame-renderer.html`, `src/paul_ai/render.py`, `tests/test_render.py` and `docs/PHASE_10_TEST_CHECKLIST.md`.
 **Limitations:** projected procedural shapes rather than a full mesh renderer; no skinning, joint-driven animation, viseme deformation, audio mixing or MP4 export. Test at low resolution on the target laptop before increasing quality.
+
+
+### Phase 11 — Movie assembly
+- Arrange exported still frames into ordered scene groups.
+- Add voice, music and sound effects with start offsets and volume controls.
+- Preview the sequence and locally record WebM video at selected FPS/resolution.
+- Save/import a portable movie timeline metadata file.
+- Add Python timeline contracts and regression tests.
+
+**Implementation:** `studio/movie-assembly.html`, `src/paul_ai/movie.py`, `tests/test_movie.py` and `docs/PHASE_11_TEST_CHECKLIST.md`.
+**Limitations:** WebM only, browser real-time recording; no MP4 encoder, transitions, subtitle editor or waveform timeline. Browser codec support and laptop performance must be tested with a short clip first.

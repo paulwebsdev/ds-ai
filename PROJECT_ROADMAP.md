@@ -229,3 +229,14 @@ A phase is not complete just because code was added. It must have:
 **Validation:** `tests/test_scene_runtime.py` covers hierarchical transform evaluation, actor/cast references, environment matching, supported actions and scale bounds. See `docs/BATCH_1_TEST_CHECKLIST.md`.
 
 **Limitations:** The new stage is an isometric-style blocking preview, not the final 3D scene renderer. Continuous mesh skinning, full-body motion generation, collision/physics, motion capture and final integrated 3D rendering remain future milestones. Browser behavior and performance must be checked on the target Lenovo.
+
+
+## Batch 2 implementation — Phases 17–19
+
+**Phase 17 — Scene Render Studio:** `studio/scene-render-studio.html` imports a project bundle, matching scene-production manifest and optional scene-blocking layout. It previews a stylized 2.5D scene using project characters, environment props, shot data and actor positions, then exports PNG stills, contact sheets or up to 60 numbered frames for Movie Assembly. Python render-job contracts validate project/manifest/blocking references and resource bounds. This is not continuous mesh skinning or a full cinematic renderer.
+
+**Phase 18 — Story Production Assistant:** `studio/story-production-assistant.html` builds an editable six-beat, three-act outline from the creator's premise using local deterministic genre templates. It exports a screenplay-compatible `.paulstory.json` and TXT draft. It is not an LLM, neural writer or autonomous finished screenplay generator.
+
+**Phase 19 — Audio & Performance Studio:** `studio/audio-performance-studio.html` imports dialogue cues and lip-sync tracks, arranges local audio clips with start offsets, gain and fades, previews overlapping tracks, renders a local WAV mix up to 90 seconds and exports audio timeline plus combined viseme-track metadata. It does not perform phoneme detection or automatically generate expressive voice acting.
+
+**Tests:** `tests/test_batch_2.py` covers story outline structure and scene render contracts; `tests/test_audio_timeline.py` covers audio timeline validation. Manual browser tests and low-resource performance checks on the target Lenovo are still required. Start with Draft/480–640px, short scenes and short audio clips.

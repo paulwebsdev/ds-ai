@@ -14,6 +14,6 @@ class ShotSequenceTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"duration"):validate_shot_sequence(self.manifest,self.project)
  def test_rejects_duplicate_shot_ids(self):
   self.manifest["shots"].append(dict(self.manifest["shots"][0]))
-  with self.assertRaisesRegex(ValueError,"unique shot ID"):validate_shot_sequence(self.manifest,self.project)
+  with self.assertRaisesRegex(ValueError,"Duplicate shot ID"):validate_shot_sequence(self.manifest,self.project)
 
 if __name__=="__main__":unittest.main()

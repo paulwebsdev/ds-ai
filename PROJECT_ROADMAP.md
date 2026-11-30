@@ -113,7 +113,7 @@ The first working product will use procedural 3D construction, reusable characte
 - The Python project contract includes these pipeline collections and validates unique character/environment/scene IDs plus scene-to-character/environment and animation-to-target references.
 - Existing v1 projects that predate the new optional collections remain loadable. The format version remains unchanged because the additions are optional and backward-compatible.
 - The browser workspace is an integration prototype, not yet a full renderable movie. Native file save/load and a complete renderer remain future work.
-- A 20-bone humanoid rig contract and Rig Workshop prototype now create skeleton hierarchies and joint poses. Project bundles validate rig/character/pose references and can import the rig + pose export. Mesh skinning, joint-weight painting, inverse kinematics and real 3D deformation are still future milestones.
+- A 20-bone humanoid rig contract and Rig Workshop prototype now create skeleton hierarchies and joint poses. Project bundles validate rig/character/pose references and can import the rig + pose export.\n- A native WebGL2 procedural low-poly humanoid preview now renders directly in the browser without external libraries or model downloads. It supports camera orbit/zoom and basic appearance/proportion controls. The mesh is not yet bound to the rig; skinning, joint-weight painting, joint-driven 3D deformation and inverse kinematics remain future milestones.
 
 ## 6. Milestone order
 1. Repository foundation and tests.

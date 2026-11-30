@@ -101,3 +101,7 @@ Open `studio/frame-renderer.html` from the dashboard. Import a project bundle an
 
 ## Movie Assembly Studio (Phase 11)
 Open `studio/movie-assembly.html` from the dashboard. Arrange PNG/JPG frames into ordered scene groups, add audio files with start offsets and volume, choose output FPS/resolution, preview and export a locally recorded WebM video using Canvas capture, MediaRecorder and Web Audio. Export a `.paulmovie.json` timeline to preserve edit metadata. Keep source media files separately. WebM is currently supported; MP4 encoding and advanced editing transitions are not implemented. See `docs/PHASE_11_TEST_CHECKLIST.md`.
+
+
+## Character Animation Renderer (Phase 12)
+Open `studio/character-animation-renderer.html` from the dashboard. Import a humanoid rig/pose, import animation or lip-sync tracks, apply Idle/Walk/Run/Wave/Turn presets, preview the articulated character and export numbered PNG frames for Movie Assembly. This is a lightweight 2D articulated puppet renderer using Z-axis rotations, not a full 3D skinned-mesh renderer. See `docs/PHASE_12_TEST_CHECKLIST.md`.

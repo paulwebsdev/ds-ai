@@ -121,3 +121,15 @@ Open `studio/scene-integration-studio.html` from the dashboard. Import a Project
 - **Audio & Performance Studio** (`studio/audio-performance-studio.html`): imports voice cue and lip-sync metadata, arranges local audio clips with gain and fades, previews overlapping dialogue/music/effects, exports a mixed WAV (up to 90 seconds) and exports audio/viseme timeline metadata. It does not perform phoneme recognition; imported lip-sync remains approximate.
 - Python contracts: `scene_renderer.py`, `story_assistant.py`, and `audio_timeline.py`. Tests: `tests/test_batch_2.py` and `tests/test_audio_timeline.py`.
 - Manual browser and target-laptop performance checks remain required. Keep the first tests at 480–640px, Draft quality, short scenes and short audio clips.
+
+## Batch 3 — Movie production and studio organization (Phases 20–22)
+- **Complete Movie Production** (`studio/movie-production.html`): assemble ordered image sequences into scenes, add cut/crossfade transitions, captions, timed subtitles and audio with offsets, gain and fades; export local WebM.
+- **Series & Episode Manager** (`studio/series-manager.html`): keep a local series bible and episode register with production status and continuity notes; import/export backups.
+- **Windows launcher** (`START-PAUL-AI-STUDIOS.bat`): opens the static dashboard in Edge/default browser without a Python runtime or Electron. WebM codec and laptop export speed need manual testing.
+
+## Batch 4 — Scene performance, motion and shot planning (Phases 23–25)
+- **Scene Performance Studio** (`studio/scene-performance-studio.html`): combine project, scene manifest, optional blocking and joint tracks; preview cast as articulated 2D puppets and export PNG frame sequences.
+- **Motion Library Studio** (`studio/motion-library.html`): create reusable Idle/Walk/Run/Wave/Turn keyframe clips with duration/intensity controls and export `.paulanim.json` tracks.
+- **Shot Sequencer** (`studio/shot-sequencer.html`): reorder scene shots, edit shot types/durations and camera/framing notes, then export an updated scene manifest.
+- Python contracts: `scene_performance.py`, `motion_library.py`, `shot_sequence.py`; regression tests cover the contracts.
+- These are lightweight 2D/procedural production tools, not full 3D mesh skinning, motion capture or AI-generated motion. See `docs/BATCH_4_PHASES_23_25.md` and `docs/BATCH_4_TEST_CHECKLIST.md`.

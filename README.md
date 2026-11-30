@@ -133,3 +133,9 @@ Open `studio/scene-integration-studio.html` from the dashboard. Import a Project
 - **Shot Sequencer** (`studio/shot-sequencer.html`): reorder scene shots, edit shot types/durations and camera/framing notes, then export an updated scene manifest.
 - Python contracts: `scene_performance.py`, `motion_library.py`, `shot_sequence.py`; regression tests cover the contracts.
 - These are lightweight 2D/procedural production tools, not full 3D mesh skinning, motion capture or AI-generated motion. See `docs/BATCH_4_PHASES_23_25.md` and `docs/BATCH_4_TEST_CHECKLIST.md`.
+
+## Batch 5 — 3D character and scene stage (Phases 26–28)
+- **3D Character Animator upgrade:** hierarchical X/Y/Z joint rotations and editable smile, mouth-open and blink controls.
+- **3D Scene Stage** (`studio/3d-scene-stage.html`): native WebGL2 multi-character stage, project/manifest/blocking/track import, orbit/zoom camera, simple environment props, basic procedural motion and PNG still/short sequence export.
+- **Stage safety contract:** `src/paul_ai/stage_3d.py` bounds output width, FPS and frame count; regression tests cover validation.
+- This remains a lightweight procedural stage, not continuous mesh skinning or cinematic rendering. Test on the Lenovo at Low quality and short durations first. See `docs/BATCH_5_PHASES_26_28.md` and `docs/BATCH_5_TEST_CHECKLIST.md`.

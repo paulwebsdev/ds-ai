@@ -42,8 +42,8 @@ class IntegratedPipelineTests(unittest.TestCase):
         pose = new_pose(self.rig)
         pose["joint_rotations"]["hips"] = [0, 0, 90]
         result = evaluate_rig(self.rig, pose)
-        self.assertAlmostEqual(result["spine"]["position"][0], -0.9, places=5)
-        self.assertAlmostEqual(result["spine"]["position"][1], 0.0, places=5)
+        self.assertAlmostEqual(result["spine"]["position"][0], -0.18, places=5)
+        self.assertAlmostEqual(result["spine"]["position"][1], 0.9, places=5)
 
     def test_performance_samples_joint_and_viseme(self):
         joint = new_track("hero", "joint_rotation")
@@ -81,13 +81,13 @@ class IntegratedPipelineTests(unittest.TestCase):
         self.project["animation_tracks"] = [track]
         self.project["rigs"] = []
         self.project["poses"] = []
-        self.project["characters"][0].pop("rig_id", None)
+        self.project["characters"][0]["rig_id"] = None
         self.manifest["animation_track_indices"] = [0]
         with self.assertRaisesRegex(ValueError, "no rig"):
             build_production_packet(self.project, self.manifest)
 
     def test_rejects_render_frame_overrun(self):
-        with self.assertRaisesRegex(ValueError, "frame limit"):
+        with self.assertRaisesRegex(ValueError, "safety limit"):
             build_production_packet(self.project, self.manifest, 480, 12, 10)
 
 

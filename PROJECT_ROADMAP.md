@@ -216,3 +216,16 @@ A phase is not complete just because code was added. It must have:
 
 **Implementation:** `studio/3d-character-animator.html` provides a native WebGL2 articulated humanoid preview, Rig Workshop import, animation track import, Idle/Walk/Run/Wave/Turn presets, playback/scrubbing, camera controls, appearance settings and pose JSON export. `docs/PHASE_13_TEST_CHECKLIST.md` records the target-device verification steps.
 **Limitations:** procedural ellipsoid/segment geometry rather than continuous mesh skinning; current preview primarily visualizes Z-axis rotations; torso/face deformation, true lip-sync, final scene integration and movie export remain future work. The actual browser and Intel HD 520 performance test is still outstanding.
+
+
+## Batch 1 implementation — Phases 14–16 (character, environment and animation integration)
+
+**Phase 14 — Hierarchical rig evaluation:** `src/paul_ai/scene_runtime.py` resolves local bone offsets and joint Euler rotations through the parent hierarchy into world-space bone transforms. This improves the rig runtime contract without claiming continuous vertex-weight mesh skinning.
+
+**Phase 15 — Scene integration:** `studio/scene-integration-studio.html` imports a project bundle, selects a scene, loads the scene cast and environment, places actors, and stores per-actor position, facing and scale. It exports a portable `.paulblocking.json` layout with project/scene/character/environment references.
+
+**Phase 16 — Action blocking:** Actors can be assigned idle, walk, run, wave, fight, dance or turn. Timeline playback and scrubbing support rough action timing. These action labels are production blocking metadata and do not yet drive final full-body cinematic animation.
+
+**Validation:** `tests/test_scene_runtime.py` covers hierarchical transform evaluation, actor/cast references, environment matching, supported actions and scale bounds. See `docs/BATCH_1_TEST_CHECKLIST.md`.
+
+**Limitations:** The new stage is an isometric-style blocking preview, not the final 3D scene renderer. Continuous mesh skinning, full-body motion generation, collision/physics, motion capture and final integrated 3D rendering remain future milestones. Browser behavior and performance must be checked on the target Lenovo.

@@ -97,3 +97,7 @@ Open `studio/scene-production.html` from the dashboard and import a combined `.p
 
 ## Scene Frame Renderer (Phase 10)
 Open `studio/frame-renderer.html` from the dashboard. Import a project bundle and its matching scene-production manifest to preview a perspective low-poly 3D-style scene, scrub simple character position/scale tracks, choose 16:9, 9:16 or square framing, and export a PNG still or contact sheet. This is an early software-rendered preview built from projected procedural shapes; it is not a full mesh/rig renderer and does not export MP4 or mix audio. See `docs/PHASE_10_TEST_CHECKLIST.md`.
+
+
+## Movie Assembly Studio (Phase 11)
+Open `studio/movie-assembly.html` from the dashboard. Arrange PNG/JPG frames into ordered scene groups, add audio files with start offsets and volume, choose output FPS/resolution, preview and export a locally recorded WebM video using Canvas capture, MediaRecorder and Web Audio. Export a `.paulmovie.json` timeline to preserve edit metadata. Keep source media files separately. WebM is currently supported; MP4 encoding and advanced editing transitions are not implemented. See `docs/PHASE_11_TEST_CHECKLIST.md`.

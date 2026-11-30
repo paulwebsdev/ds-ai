@@ -206,3 +206,13 @@ A phase is not complete just because code was added. It must have:
 
 **Implementation:** `studio/character-animation-renderer.html`, `src/paul_ai/character_animation.py`, `tests/test_character_animation_render.py` and `docs/PHASE_12_TEST_CHECKLIST.md`.
 **Limitations:** 2D articulated puppet, not 3D mesh skinning; Z-axis rotations only; approximate viseme timing; PNGs download individually.
+
+
+### Phase 13 — 3D character animation foundation
+- Render the starter humanoid as articulated 3D procedural segments using native WebGL2.
+- Import the existing humanoid rig/pose and renderer-independent joint-rotation tracks.
+- Provide low-resource real-time playback, timeline scrubbing, camera orbit/zoom and appearance controls.
+- Export a reusable current pose for the rig pipeline.
+
+**Implementation:** `studio/3d-character-animator.html` provides a native WebGL2 articulated humanoid preview, Rig Workshop import, animation track import, Idle/Walk/Run/Wave/Turn presets, playback/scrubbing, camera controls, appearance settings and pose JSON export. `docs/PHASE_13_TEST_CHECKLIST.md` records the target-device verification steps.
+**Limitations:** procedural ellipsoid/segment geometry rather than continuous mesh skinning; current preview primarily visualizes Z-axis rotations; torso/face deformation, true lip-sync, final scene integration and movie export remain future work. The actual browser and Intel HD 520 performance test is still outstanding.

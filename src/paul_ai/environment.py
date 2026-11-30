@@ -7,7 +7,7 @@ BIOMES = {"village", "forest", "desert", "city", "mountains", "coast", "fantasy_
 PALETTES = {"warm", "cool", "earth", "night", "mystical"}
 TIMES = {"day", "dawn", "sunset", "night"}
 LIGHTING_PRESETS = {"soft_daylight", "golden_hour", "moonlight", "torchlight", "mystical_glow"}
-PROP_KINDS = {"primitive", "vegetation", "building", "furniture", "decoration", "rock", "water", "terrain"}
+PROP_KINDS = {"primitive", "prop", "vegetation", "building", "furniture", "decoration", "rock", "water", "terrain"}
 
 BIOME_PRESETS = {
     "village": {"palette": "warm", "time_of_day": "day", "lighting": "soft_daylight"},

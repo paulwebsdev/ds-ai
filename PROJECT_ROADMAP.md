@@ -58,6 +58,10 @@ The first working product will use procedural 3D construction, reusable characte
 - Keep animation data independent from the renderer.
 **Exit check:** a character performs a repeatable short action and the animation can be saved and reopened.
 
+**Implementation:** `studio/animation-studio.html` now previews repeatable idle, walk, run, wave and turn actions on a lightweight articulated 2D skeleton. It supports playback, scrubbing, FPS selection, custom joint-rotation keyframes, browser-local autosave, and `.paulanim.json` import/export. `src/paul_ai/animation.py` now evaluates scalar/vector tracks with linear, smooth and step interpolation and generates renderer-independent action presets. Automated tests cover interpolation and action presets. The existing generic Timeline remains available for transform, expression and viseme tracks.
+**Limitations:** the preview is 2D and does not yet deform the procedural WebGL2 3D character mesh. Facial expression and viseme channels remain data-only; audio-driven lip-sync is Phase 8.
+**Exit check:** repeatable actions can be played, exported, imported and evaluated; hardware performance and integrated 3D character playback still require verification.
+
 ### Phase 5 — Environment system
 - Create reusable low-poly locations and props.
 - Support scene layout, object placement, simple materials, lights and background settings.

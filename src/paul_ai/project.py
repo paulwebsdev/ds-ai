@@ -16,6 +16,7 @@ from .character import validate_character
 from .environment import validate_environment
 from .animation import validate_track
 from .rig import validate_rig, validate_pose
+from .story import validate_story
 
 
 def slugify(name: str) -> str:
@@ -118,10 +119,7 @@ def validate_project(data: dict[str, Any]) -> None:
 
     story = data.get("story")
     if story is not None:
-        if not isinstance(story.get("title"), str) or not story["title"].strip():
-            raise ValueError("Project story requires a title.")
-        if not isinstance(story.get("scenes", []), list):
-            raise ValueError("Story scenes must be a list.")
+        validate_story(story)
         for beat in story.get("scenes", []):
             if not isinstance(beat, dict) or beat.get("act") not in (1, 2, 3):
                 raise ValueError("Every story beat must be an object with act 1, 2, or 3.")

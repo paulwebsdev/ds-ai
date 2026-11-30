@@ -12,7 +12,6 @@ def new_movie_timeline(title: str="Untitled Movie", fps: int=12, width: int=640,
     movie={"format":MOVIE_FORMAT,"format_version":MOVIE_VERSION,"title":title.strip() or "Untitled Movie",
            "fps":fps,"width":width,"height":height,"video_format":video_format,
            "scenes":[],"audio_tracks":[]}
-    validate_movie_timeline(movie)
     return movie
 
 def add_movie_scene(movie: dict[str,Any], name: str, frame_files: list[str],

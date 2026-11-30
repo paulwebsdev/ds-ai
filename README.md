@@ -113,3 +113,11 @@ Open `studio/3d-character-animator.html` from the dashboard. Import the 20-bone 
 
 ## Batch 1 — Character, environment and animation integration (Phases 14–16)
 Open `studio/scene-integration-studio.html` from the dashboard. Import a Project Workspace `.paulfilm.json`, select a scene, load its cast and environment, place actors on the stage, adjust facing/scale, assign idle/walk/run/wave/fight/dance/turn blocking, play or scrub the timeline, validate references and export `.paulblocking.json`. The new `src/paul_ai/scene_runtime.py` evaluates hierarchical rig joint rotations into world-space bone positions and rotations. This batch connects the production workflow, but the stage is a lightweight blocking preview rather than a final 3D scene renderer; action labels are production instructions, not finished cinematic animation. Run `docs/BATCH_1_TEST_CHECKLIST.md` and `py -3 -m unittest discover -s tests -v` to check the new contracts.
+
+
+## Batch 2 — Scene rendering, story assistance and audio (Phases 17–19)
+- **Scene Render Studio** (`studio/scene-render-studio.html`): imports the project bundle, scene-production manifest and optional actor-blocking layout; previews a lightweight stylized 2.5D scene and exports PNG stills, contact sheets or numbered frames for Movie Assembly. It is not a full skinned 3D renderer.
+- **Story Production Assistant** (`studio/story-production-assistant.html`): creates an editable six-beat, three-act outline from a creator premise using deterministic offline templates; exports `.paulstory.json` and screenplay TXT. It is not a neural/LLM story generator.
+- **Audio & Performance Studio** (`studio/audio-performance-studio.html`): imports voice cue and lip-sync metadata, arranges local audio clips with gain and fades, previews overlapping dialogue/music/effects, exports a mixed WAV (up to 90 seconds) and exports audio/viseme timeline metadata. It does not perform phoneme recognition; imported lip-sync remains approximate.
+- Python contracts: `scene_renderer.py`, `story_assistant.py`, and `audio_timeline.py`. Tests: `tests/test_batch_2.py` and `tests/test_audio_timeline.py`.
+- Manual browser and target-laptop performance checks remain required. Keep the first tests at 480–640px, Draft quality, short scenes and short audio clips.

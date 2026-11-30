@@ -5,7 +5,8 @@ import math
 
 MOVIE_FORMAT="paulmovie-timeline"
 MOVIE_VERSION=1
-VIDEO_FORMATS={"webm"}\nTRANSITIONS={"cut","fade"}
+VIDEO_FORMATS={"webm"}
+TRANSITIONS={"cut","fade"}
 
 def new_movie_timeline(title: str="Untitled Movie", fps: int=12, width: int=640,
                        height: int=360, video_format: str="webm") -> dict[str,Any]:
@@ -44,6 +45,8 @@ def validate_movie_timeline(movie: dict[str,Any]) -> None:
         ids.add(scene["scene_id"])
         if not isinstance(scene.get("frame_files"),list) or not scene["frame_files"]:
             raise ValueError("Every movie scene needs at least one frame.")
+        if scene.get("transition","cut") not in TRANSITIONS:
+            raise ValueError("Scene transition must be cut or fade.")
         d=scene.get("duration_per_frame")
         if d is not None and (not isinstance(d,(int,float)) or not math.isfinite(d) or d<=0 or d>60):
             raise ValueError("Frame duration must be positive and no more than 60 seconds.")
@@ -60,3 +63,7 @@ def validate_movie_timeline(movie: dict[str,Any]) -> None:
             raise ValueError("Audio start time cannot be negative.")
         if not isinstance(track.get("volume",1),(int,float)) or not 0<=track.get("volume",1)<=2:
             raise ValueError("Audio volume must be from 0 to 2.")
+        for fade in ("fade_in_seconds","fade_out_seconds"):
+            value=track.get(fade,0)
+            if not isinstance(value,(int,float)) or not math.isfinite(value) or value<0 or value>600:
+                raise ValueError(f"{fade} must be between 0 and 600 seconds.")

@@ -72,6 +72,9 @@ Open `studio/animation-studio.html` to preview repeatable idle, walk, run, wave 
 
 Run `docs/PHASE_4_TEST_CHECKLIST.md` to verify built-in actions, scrubbing, keyframe editing, import/export and laptop performance.
 
+## Environment Studio (Phase 5)
+Open `studio/environment-studio.html` to build reusable low-poly 3D locations in the native WebGL 1 viewport. Starter location presets include an African village, ancient forest, red desert, modern city, mountain valley, tropical coast and mystic realm. Add and arrange buildings, vegetation, rocks and terrain; adjust transforms, colors, lighting, biome, palette and time of day; and save locally. Export `.paulenv.json` environment definitions for import into Project Workspace. The Python environment contract includes biome presets, reusable prop metadata and validation. The viewport uses simple cube/sphere geometry; it is a low-poly set-layout foundation, not a detailed landscape sculptor or final movie renderer. Run `docs/PHASE_5_TEST_CHECKLIST.md` on the target laptop.
+
 ## Graphics hardware test
 Open `studio/index.html` directly in a modern browser while online or offline. It uses built-in WebGL and no external libraries. Check that the cube rotates and note the approximate FPS shown below the preview.
 

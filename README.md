@@ -105,3 +105,7 @@ Open `studio/movie-assembly.html` from the dashboard. Arrange PNG/JPG frames int
 
 ## Character Animation Renderer (Phase 12)
 Open `studio/character-animation-renderer.html` from the dashboard. Import a humanoid rig/pose, import animation or lip-sync tracks, apply Idle/Walk/Run/Wave/Turn presets, preview the articulated character and export numbered PNG frames for Movie Assembly. This is a lightweight 2D articulated puppet renderer using Z-axis rotations, not a full 3D skinned-mesh renderer. See `docs/PHASE_12_TEST_CHECKLIST.md`.
+
+
+## 3D Character Animator (Phase 13)
+Open `studio/3d-character-animator.html` from the dashboard. Import the 20-bone rig and pose exported by Rig Workshop, then import joint animation tracks or use Idle/Walk/Run/Wave/Turn presets. The native WebGL2 viewport displays articulated procedural 3D body segments with playback, scrubbing, orbit/zoom controls and appearance colours. Export the current rig pose as JSON. This is a lightweight skeletal 3D preview, not production mesh skinning: torso/face deformation, full X/Y joint rotation, true facial lip-sync, final scene integration and movie export are still future work. Test WebGL2 compatibility and performance on the target Lenovo using `docs/PHASE_13_TEST_CHECKLIST.md`.

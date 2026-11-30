@@ -6,6 +6,7 @@
 - Imported pose joint rotations are applied as the base pose.
 - Manifest-selected animation tracks are loaded directly from the project bundle when no separate animation file is supplied.
 - Joint-rotation tracks are sampled at the stage's shared playback time and used to pose the corresponding rig joints.
+- The stage follows each manifest shot's camera position, target and focal-length setting as the timeline crosses shot boundaries.
 - A default starter skeleton remains available for characters that do not yet have an assigned rig, so older projects can still preview.
 - Low-resource procedural ellipsoid rendering is retained; this is articulated segment rendering, not continuous mesh skinning.
 

@@ -65,4 +65,4 @@ Open `studio/timeline.html` to create keyframe tracks for transforms, expression
 Open `studio/index.html` directly in a modern browser while online or offline. It uses built-in WebGL and no external libraries. Check that the cube rotates and note the approximate FPS shown below the preview.
 
 ## Current limitations
-This foundation does not yet generate AI images, neural video, voices, or finished films. The first graphics milestone will be a small procedural 3D scene, with performance measured on the actual laptop before heavier components are selected.
+This foundation does not yet generate AI images, neural video, voices, or finished films. The first procedural WebGL2 character preview is now in place, but performance must still be measured on the actual laptop. Rig-to-mesh skinning, joint-driven deformation, animation playback and movie export remain unfinished.

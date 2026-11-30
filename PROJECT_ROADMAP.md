@@ -79,6 +79,10 @@ The first working product will use procedural 3D construction, reusable characte
 - Preserve creator edits and provide explicit regenerate/undo behavior if assistance is added.
 **Exit check:** a story can be represented as editable scenes and dialogue in a saved project.
 
+**Implementation:** `studio/screenplay-studio.html` now provides a browser-local story and screenplay workspace: story bible (title, genre, logline, theme, setting, tone), cast entries linked to Character Library IDs, three-act scene outline templates, editable scene headings/action/duration/transitions, dialogue with emotion and parenthetical delivery notes, storyboard shot panels with camera notes and durations, screenplay preview, JSON import/export and formatted TXT export. The workspace autosaves locally. `src/paul_ai/story.py` now validates story beats, dialogue and storyboard panels; project validation calls the story validator and preserves the existing dialogue-to-project-character reference checks. Regression tests cover storyboard panel creation and invalid/duplicate story data.
+**Limitations:** outline generation is a deterministic starter template, not generative AI. Storyboard panels are written shot descriptions, not generated drawings. No screenplay pagination, automatic script breakdown, or AI writing model is included.
+**Exit check:** create a story with three acts, link cast IDs, add scenes/dialogue/storyboard panels, export/import the story JSON, import it into Project Workspace alongside the matching character definitions, and pass project validation.
+
 ### Phase 7 — Dialogue and offline voice
 - Add dialogue records linked to characters and scene timeline events.
 - Evaluate lightweight offline text-to-speech options for Windows and the target hardware.

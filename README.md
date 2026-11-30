@@ -55,8 +55,8 @@ Open `studio/dashboard.html` for all creative workspaces. Start with Project Wor
 ## Integrated project workspace
 Open `studio/project-workspace.html`. Import story, character, environment, scene, animation-track and audio-cue JSON exported by the other workspaces, then export one project bundle. The Python project validator checks IDs and important cross-references. The browser workspace does not upload data and does not yet render a movie.
 
-## Scene builder prototype
-Open `studio/scene-builder.html` in a modern browser. It provides a lightweight software-projected 3D preview, camera orbit/zoom, add/delete cube objects, object position/size/color controls, and JSON scene import/export. This is an early editor prototype; it does not yet create rigged characters or render movie files.
+## 3D Scene Builder (Phase 2)
+Open `studio/scene-builder.html` in a modern browser. It now uses the browser's built-in WebGL renderer (no CDN or external runtime) for a lightweight 3D viewport. It supports cube/sphere/ground-plane primitives, camera orbit/pan/zoom, object selection, ground-plane dragging, position/rotation/scale/color controls, adjustable light/background, grid/axes toggles, Low/Balanced/High preview quality, browser-local scene autosave and `.paulscene.json` import/export. The editor is a primitive-scene foundation, not a complete 3D modelling or movie-rendering application. Run `docs/PHASE_2_TEST_CHECKLIST.md` on the target laptop and record FPS before declaring hardware acceptance.
 
 ## Rig Workshop
 Open `studio/rig-workshop.html` to create a 20-bone humanoid skeleton, link it to a character ID, pose joints, and export rig + pose JSON. Import that JSON into Project Workspace. This is rig metadata and a skeleton preview; mesh skinning and 3D deformation are not implemented yet.

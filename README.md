@@ -70,6 +70,8 @@ Open `studio/timeline.html` to create keyframe tracks for transforms, expression
 ## Animation Studio (Phase 4)
 Open `studio/animation-studio.html` to preview repeatable idle, walk, run, wave and turn actions on a lightweight articulated 2D skeleton. Edit joint-rotation keyframes, scrub or play the action, and export/import `.paulanim.json` files. The Python animation engine evaluates numeric, vector, step and smooth keyframes and provides reusable action presets. These tracks are renderer-independent and can be imported into Project Workspace. This is a 2D skeleton preview; rig-to-3D-mesh deformation and final movie rendering are not implemented yet.
 
+Run `docs/PHASE_4_TEST_CHECKLIST.md` to verify built-in actions, scrubbing, keyframe editing, import/export and laptop performance.
+
 ## Graphics hardware test
 Open `studio/index.html` directly in a modern browser while online or offline. It uses built-in WebGL and no external libraries. Check that the cube rotates and note the approximate FPS shown below the preview.
 

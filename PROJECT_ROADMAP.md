@@ -48,7 +48,8 @@ The first working product will use procedural 3D construction, reusable characte
 - Support identity records, names, proportions, colors, clothing and reusable presets.
 - Store character definitions separately from scene placement.
 - Add a simple skeleton/rig only after the viewport baseline is stable.
-**Exit check:** the same saved character can be placed in two scenes with its identity and appearance intact.
+**Implementation:** `studio/character-library.html` now provides five starter appearance presets, editable skin/hair/clothing colours, hair style, body build, height, role and continuity notes; browser-local library persistence; safe duplication; deletion; single-character JSON import/export; and full-library backup. `src/paul_ai/character.py` validates appearance and identity contracts and creates separate scene-placement records referencing character IDs. Automated tests cover presets, cloning, invalid appearance values and placements.
+**Exit check:** the same saved character can be placed in two scenes with its identity and appearance intact. Real-device browser testing and full scene-placement integration remain to be verified.
 
 ### Phase 4 — Animation system
 - Add timeline, tracks, keyframes and interpolation.

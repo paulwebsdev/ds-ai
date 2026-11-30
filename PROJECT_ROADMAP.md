@@ -163,3 +163,13 @@ A phase is not complete just because code was added. It must have:
 - Promising photorealistic or studio-grade neural text-to-video on 4 GB RAM.
 - Dependence on Kaggle, Colab, remote desktops, paid APIs or cloud GPUs.
 - Automatic access to copyrighted characters, voices or assets without permission.
+
+
+### Phase 9 — Scene production assembly
+- Connect project characters, environments, screenplay dialogue, audio cues and animation tracks to a chosen scene.
+- Create an ordered camera shot list with framing type and duration.
+- Validate IDs and cross-references, then export a versioned scene-production manifest and shot report.
+
+**Implementation:** `studio/scene-production.html` imports a `.paulfilm.json` project bundle, selects scene assets, builds an ordered shot list, links dialogue/audio/animation references and exports `.paulscene-production.json`. `src/paul_ai/scene_production.py` provides the stricter Python validator and shot helpers; automated tests cover valid manifests and invalid references.
+**Limitations:** this phase assembles production data only. It does not yet render 3D frames, play animation on a skinned character, deform facial geometry, mix audio or export MP4. Run `docs/PHASE_9_TEST_CHECKLIST.md`; browser interaction and target-laptop testing remain outstanding.
+**Exit check:** import a project, build a scene manifest with at least one shot, validate it, export it and reopen the JSON without losing references.

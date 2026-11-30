@@ -15,7 +15,7 @@ class SceneProductionTests(unittest.TestCase):
         self.c=new_character("Amara"); self.p["characters"].append(self.c)
         self.e=new_environment("Village"); self.p["environments"].append(self.e)
         self.s=new_scene("Opening"); self.s["character_ids"]=[self.c["character_id"]]; self.s["environment_id"]=self.e["environment_id"]; self.p["scenes"].append(self.s)
-        self.story=new_story("Pilot"); beat=new_beat("Opening",1); line=add_dialogue(beat,self.c["character_id"],"We must go!"); self.story["scenes"].append(beat); self.p["story"]=self.story
+        self.story=new_story("Pilot"); beat=new_beat("Opening",1); add_dialogue(beat,self.c["character_id"],"We must go!"); line=beat["dialogue"][0]; self.story["scenes"].append(beat); self.p["story"]=self.story
         self.cue=new_audio_cue(line["dialogue_id"],self.c["character_id"],line["text"],"line.wav"); self.p["audio_cues"].append(self.cue)
         self.m=new_scene_production(self.p["project_id"],self.s["scene_id"])
         self.m["character_ids"]=[self.c["character_id"]]; self.m["environment_id"]=self.e["environment_id"]

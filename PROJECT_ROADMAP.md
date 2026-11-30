@@ -68,6 +68,10 @@ The first working product will use procedural 3D construction, reusable characte
 - Provide reusable environment presets.
 **Exit check:** a saved environment can be reused in another scene without duplicating its source definition.
 
+**Implementation:** `studio/environment-studio.html` now provides a native WebGL 1 low-poly environment viewport with starter presets for African village, ancient forest, red desert, modern city, mountain valley, tropical coast and mystic realm. It supports reusable terrain/building/vegetation set pieces, object selection and transforms, color/brightness, camera orbit/pan/zoom, lighting controls, biome/palette/time-of-day settings, browser-local autosave, and `.paulenv.json` import/export. The export preserves terrain and prop IDs so environment definitions can be imported into Project Workspace. `src/paul_ai/environment.py` adds biome presets and stricter environment/prop validation, with automated tests.
+**Limitations:** starter geometry is built from cubes and spheres; detailed terrain sculpting, texture maps, advanced shadows, foliage systems and final scene rendering are not implemented. Browser rendering/performance still requires testing on the target Lenovo laptop.
+**Exit check:** export an environment, import it into Project Workspace, validate its props and references, and verify it can be reused in more than one scene without duplicating its source definition.
+
 ### Phase 6 — Story and screenplay tools
 - Accept a story premise and let the creator edit structured story beats, scenes and dialogue.
 - Begin with deterministic templates and rule-based assistance; do not label this as generative AI.

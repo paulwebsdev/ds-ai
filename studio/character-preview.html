@@ -32,7 +32,7 @@ const s=build;const p=(x,y,z)=>[x*s,y,z];
 // torso, neck, head
 blob(p(0,1.28,0),[.34*s,.48,.2],cloth);blob(p(0,1.78,0),[.13,.16,.13],skin);blob(p(0,2.04,0),[.23,.29,.22],skin);blob(p(0,2.27,-.025),[.235,.12,.23],hair);blob(p(-.085,2.08,.19),[.025,.035,.018],[.035,.025,.02]);blob(p(.085,2.08,.19),[.025,.035,.018],[.035,.025,.02]);blob(p(0,1.99,.215),[.035,.045,.035],skin);blob(p(0,1.91,.205),[.07,.018,.015],[.16,.045,.04]);
 // arms
-const armRaise=Number(document.getElementById('armPose').value)*Math.PI/180,elbowBend=Number(document.getElementById('elbowPose').value)*Math.PI/180;for(const side of [-1,1]){const sh=p(side*.34,1.58,0),a=side*(.32+armRaise),el=[sh[0]+side*Math.sin(a)*.43,sh[1]-Math.cos(a)*.43,0],b=a-side*elbowBend,wr=[el[0]+side*Math.sin(b)*.36,el[1]-Math.cos(b)*.36,.02];part(sh,el,[.105*s,.105],cloth);part(el,wr,[.075*s,.075],skin);blob(wr,[.085,.1,.075],skin);}
+const armRaise=Number(document.getElementById('armPose').value)*Math.PI/180,elbowBend=Number(document.getElementById('elbowPose').value)*Math.PI/180;for(const side of [-1,1]){const sh=p(side*.34,1.58,0),a=.32+armRaise,el=[sh[0]+side*Math.sin(a)*.43,sh[1]-Math.cos(a)*.43,0],b=a-elbowBend,wr=[el[0]+side*Math.sin(b)*.36,el[1]-Math.cos(b)*.36,.02];part(sh,el,[.105*s,.105],cloth);part(el,wr,[.075*s,.075],skin);blob(wr,[.085,.1,.075],skin);}
 // legs and feet
 for(const side of [-1,1]){const hip=p(side*.16,.88,0),knee=p(side*.19,.48,.015),ank=p(side*.2,.09,0);part(hip,knee,[.14*s,.13],cloth);part(knee,ank,[.095*s,.09],skin);blob(p(side*.2,.055,.13),[.12,.07,.22],skin);}
 blob(p(0,1.43,0),[.37*s,.16,.22],cloth);

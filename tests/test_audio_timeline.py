@@ -13,7 +13,7 @@ class AudioTimelineTests(unittest.TestCase):
   with self.assertRaises(ValueError):validate_audio_timeline(t,"other")
   t["tracks"][0]["gain"]=3
   with self.assertRaises(ValueError):validate_audio_timeline(t)
-  t["tracks"][0]["gain"]=1;t["tracks"][0]["fade_in_seconds"]=2
+  t["tracks"][0]["gain"]=1;t["tracks"][0]["duration_seconds"]=1;t["tracks"][0]["fade_in_seconds"]=2
   with self.assertRaises(ValueError):validate_audio_timeline(t)
 
 if __name__=="__main__":unittest.main()

@@ -173,3 +173,14 @@ A phase is not complete just because code was added. It must have:
 **Implementation:** `studio/scene-production.html` imports a `.paulfilm.json` project bundle, selects scene assets, builds an ordered shot list, links dialogue/audio/animation references and exports `.paulscene-production.json`. `src/paul_ai/scene_production.py` provides the stricter Python validator and shot helpers; automated tests cover valid manifests and invalid references.
 **Limitations:** this phase assembles production data only. It does not yet render 3D frames, play animation on a skinned character, deform facial geometry, mix audio or export MP4. Run `docs/PHASE_9_TEST_CHECKLIST.md`; browser interaction and target-laptop testing remain outstanding.
 **Exit check:** import a project, build a scene manifest with at least one shot, validate it, export it and reopen the JSON without losing references.
+
+
+### Phase 10 — Scene frame rendering
+- Load a project bundle and its matching scene-production manifest.
+- Preview a perspective low-poly 3D-style composition using project characters, environment props and camera shots.
+- Scrub/play simple character position and scale animation; support 16:9, 9:16 and square output.
+- Export a still PNG or multi-time contact sheet PNG.
+- Add frame scheduling and render-job validation contracts with regression tests.
+
+**Implementation:** `studio/frame-renderer.html`, `src/paul_ai/render.py`, `tests/test_render.py` and `docs/PHASE_10_TEST_CHECKLIST.md`.
+**Limitations:** projected procedural shapes rather than a full mesh renderer; no skinning, joint-driven animation, viseme deformation, audio mixing or MP4 export. Test at low resolution on the target laptop before increasing quality.

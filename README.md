@@ -89,3 +89,7 @@ Open `studio/voice-studio.html` from the dashboard. Import screenplay dialogue f
 
 ## Lip-Sync Studio (Phase 8)
 Open `studio/lipsync-studio.html` from the dashboard. Import audio cue metadata from Voice Studio, select the matching rendered WAV file, read its duration, generate approximate mouth-shape events, preview the mouth indicator alongside playback, and export a `.paullipsync.json` bundle or viseme animation tracks. The deterministic local engine is in `src/paul_ai/lipsync.py`. It maps letters to broad viseme groups and spreads them over the supplied audio duration; it does not perform true phoneme recognition or forced alignment. Actual 3D face deformation is a later renderer integration task. See `docs/PHASE_8_TEST_CHECKLIST.md`.
+
+
+## Scene Production Studio (Phase 9)
+Open `studio/scene-production.html` from the dashboard and import a combined `.paulfilm.json` project. Select a scene and its cast/environment, arrange ordered camera shots with durations, then select screenplay dialogue, matching audio cues and character animation tracks. Validate and export a versioned `.paulscene-production.json` manifest or a plain-text shot report. This is a scene-assembly and validation stage; it does not yet render animated 3D frames or a finished MP4. See `docs/PHASE_9_TEST_CHECKLIST.md`.

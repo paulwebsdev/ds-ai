@@ -11,7 +11,7 @@ class CharacterTests(unittest.TestCase):
         character = new_character("Amara")
         validate_character(character)
         self.assertTrue(character["character_id"])
-        self.assertEqual(character["appearance"]["body_color"], "#8b6b52")
+        self.assertEqual(character["appearance"]["body_color"], "#277b69")
 
     def test_rejects_invalid_color(self):
         character = new_character("Amara")

@@ -245,3 +245,11 @@ A phase is not complete just because code was added. It must have:
 **Phase 24 — Motion Library Studio:** `studio/motion-library.html` creates reusable Idle, Walk, Run, Wave and Turn keyframe clips for a selected character, with duration/intensity controls, preview and `.paulanim.json` export. `src/paul_ai/motion_library.py` provides deterministic, bounded motion clip generation and `tests/test_motion_library.py` covers clip structure and limits. This is a procedural starter library, not AI motion capture.
 
 **Phase 25 — Shot Sequencer:** `studio/shot-sequencer.html` edits a scene production manifest by reordering shots, changing shot names/types/durations and recording camera/framing notes. `src/paul_ai/shot_sequence.py` and `tests/test_shot_sequence.py` validate shot IDs and duration bounds. It is a planning editor, not a physical camera renderer.
+
+## Batch 5 implementation — Phases 26–28
+
+**Phase 26 — 3D Character Animator upgrade:** `studio/3d-character-animator.html` now computes hierarchical local X/Y/Z Euler rotations for joint positions and adds editable smile, mouth-open and blink controls. The procedural body still uses separate ellipsoid segments rather than continuous skinned meshes.
+
+**Phase 27 — 3D Scene Stage:** `studio/3d-scene-stage.html` imports a project bundle, matching scene production manifest, optional actor blocking and animation tracks. It presents a multi-character native WebGL2 stage with camera orbit/zoom, simple environment props, basic procedural motion, still PNG export and short PNG frame-sequence export.
+
+**Phase 28 — Stage render safety:** low/balanced/high preview quality and bounded frame output are included. `src/paul_ai/stage_3d.py` and `tests/test_stage_3d.py` validate project references, resolution, FPS and frame limits. This is a lightweight 3D blocking preview, not a cinematic mesh renderer. Actual browser and Lenovo hardware testing remains required; low quality and short sequences are recommended on 4 GB RAM.

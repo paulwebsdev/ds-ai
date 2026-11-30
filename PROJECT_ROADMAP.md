@@ -98,7 +98,9 @@ The first working product will use procedural 3D construction, reusable characte
 - Map dialogue timing or supplied audio timing to mouth visemes.
 - Start with manual timing and simple timing assistance.
 - Avoid neural video lip-sync models in the first release.
-**Exit check:** a speaking character can animate mouth shapes in sync with a short dialogue clip.
+**Implementation:** `src/paul_ai/lipsync.py` now maps dialogue letters to broad mouth-shape groups, distributes those events across a supplied WAV duration, and converts them into step-interpolated `viseme` animation tracks. `studio/lipsync-studio.html` imports audio-cue metadata, accepts a matching WAV file, reads its duration, generates and previews mouth-shape events during audio playback, and exports individual lip-sync bundles or animation tracks. Regression tests cover timing boundaries, offsets, repeated shapes and track validity.
+**Limitations:** this is deterministic text-to-viseme timing, not waveform analysis, phoneme recognition or forced alignment. The preview is a simple mouth indicator, not actual 3D face deformation. A facial rig/renderer must later consume the tracks to animate the character mesh.
+**Exit check:** import audio cues, match a WAV, generate viseme events, preview them against playback, export the tracks, and verify the data can be imported into a project.
 
 ### Phase 9 — Scene production
 - Connect story scenes, characters, environments, dialogue and animation.
@@ -142,7 +144,7 @@ The first working product will use procedural 3D construction, reusable characte
 6. First reusable environment.
 7. First structured screenplay/storyboard.
 8. First dialogue playback.
-9. First viseme lip-sync.
+9. First viseme lip-sync preview and export.
 10. First complete animated scene.
 11. First locally exported short clip.
 12. Integrated studio workflow.

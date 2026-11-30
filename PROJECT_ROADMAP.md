@@ -195,3 +195,14 @@ A phase is not complete just because code was added. It must have:
 
 **Implementation:** `studio/movie-assembly.html`, `src/paul_ai/movie.py`, `tests/test_movie.py` and `docs/PHASE_11_TEST_CHECKLIST.md`.
 **Limitations:** WebM only, browser real-time recording; no MP4 encoder, transitions, subtitle editor or waveform timeline. Browser codec support and laptop performance must be tested with a short clip first.
+
+
+### Phase 12 — Character animation rendering
+- Apply hierarchical humanoid joint rotations to an articulated character preview.
+- Import rig/pose and animation/lip-sync tracks.
+- Provide Idle, Walk, Run, Wave and Turn presets.
+- Preview and export numbered PNG frame sequences for Movie Assembly.
+- Add Python sampling/frame schedule contracts and regression tests.
+
+**Implementation:** `studio/character-animation-renderer.html`, `src/paul_ai/character_animation.py`, `tests/test_character_animation_render.py` and `docs/PHASE_12_TEST_CHECKLIST.md`.
+**Limitations:** 2D articulated puppet, not 3D mesh skinning; Z-axis rotations only; approximate viseme timing; PNGs download individually.

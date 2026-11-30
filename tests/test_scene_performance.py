@@ -19,7 +19,7 @@ class ScenePerformanceTests(unittest.TestCase):
   self.blocking["scene_id"]="other"
   with self.assertRaises(ValueError):validate_scene_performance(self.project,self.manifest,self.blocking,[])
  def test_reject_invalid_track(self):
-  self.track["keyframes"]=[]
+  self.track["keyframes"]=[{"time":-1,"value":[0,0,0]}]
   with self.assertRaises(ValueError):validate_scene_performance(self.project,self.manifest,self.blocking,[self.track])
 
 if __name__=="__main__":unittest.main()

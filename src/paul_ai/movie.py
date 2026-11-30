@@ -5,7 +5,7 @@ import math
 
 MOVIE_FORMAT="paulmovie-timeline"
 MOVIE_VERSION=1
-VIDEO_FORMATS={"webm"}
+VIDEO_FORMATS={"webm"}\nTRANSITIONS={"cut","fade"}
 
 def new_movie_timeline(title: str="Untitled Movie", fps: int=12, width: int=640,
                        height: int=360, video_format: str="webm") -> dict[str,Any]:
@@ -19,7 +19,7 @@ def add_movie_scene(movie: dict[str,Any], name: str, frame_files: list[str],
     if not isinstance(frame_files,list) or not frame_files or any(not isinstance(x,str) or not x.strip() for x in frame_files):
         raise ValueError("A movie scene needs one or more frame file names.")
     scene={"scene_id":f"scene-{len(movie.get('scenes',[]))+1}","name":name.strip() or "Scene",
-           "frame_files":list(frame_files),"duration_per_frame":duration_per_frame}
+           "frame_files":list(frame_files),"duration_per_frame":duration_per_frame,"transition":"cut"}
     movie.setdefault("scenes",[]).append(scene)
     return scene
 

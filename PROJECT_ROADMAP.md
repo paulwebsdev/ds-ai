@@ -36,11 +36,12 @@ The first working product will use procedural 3D construction, reusable characte
 **Implementation:** Local Studio Shell at `studio/app.html` now provides project creation, browser-local IndexedDB storage, project browsing, open/close, JSON import/export backups, bulk backup export and persistent studio settings.\n**Exit check:** create, save, close and reopen a project without losing data on the target laptop. Code is in place; the real-device browser test is still required before marking Phase 1 fully complete.
 
 ### Phase 2 — 3D viewport and graphics foundation
-- Build a minimal 3D viewport with a camera, lighting and simple geometry.
-- Test the actual Intel HD 520/browser graphics path before adding visual effects.
-- Add orbit, pan, zoom, selection and basic transform controls.
-- Provide a low-resource preview mode.
-**Exit check:** a simple scene opens and remains responsive on the target laptop.
+- Build a minimal WebGL viewport with camera, basic lighting and primitive geometry.
+- Add camera orbit, pan, zoom, object selection and basic transforms.
+- Add low-resource preview quality settings and a graphics status/FPS readout.
+- Provide browser-local scene autosave and portable scene JSON import/export.
+**Implementation:** `studio/scene-builder.html` now uses native WebGL 1 without external libraries. It supports cubes, spheres and a ground plane; orbit/pan/zoom; object selection and ground-plane dragging; position, Y rotation, scale, color and brightness controls; adjustable light/background; grid/axes toggles; Low/Balanced/High quality; local autosave; and `.paulscene.json` import/export. The graphics test remains at `studio/index.html`.
+**Exit check:** a scene opens, controls and save/restore work, and measured performance remains usable on the target laptop. The browser code has been added, but the actual Intel HD 520 performance/compatibility test is still required.
 
 ### Phase 3 — Character system
 - Start with a small library of original or properly licensed low-poly characters.

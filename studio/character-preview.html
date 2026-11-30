@@ -30,7 +30,7 @@ function color(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)}
 function frame(){gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.045,.075,.12,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const eye=[dist*Math.sin(yaw)*Math.cos(pitch),2.1+dist*Math.sin(pitch),dist*Math.cos(yaw)*Math.cos(pitch)];vp=mul(perspective(.8,canvas.width/canvas.height,.1,50),look(eye,[0,1,0],[0,1,0]));
 const s=build;const p=(x,y,z)=>[x*s,y,z];
 // torso, neck, head
-blob(p(0,1.28,0),[.34*s,.48,.2],cloth);blob(p(0,1.78,0),[.13,.16,.13],skin);blob(p(0,2.04,0),[.23,.29,.22],skin);blob(p(0,2.27,-.025),[.235,.12,.23],hair);
+blob(p(0,1.28,0),[.34*s,.48,.2],cloth);blob(p(0,1.78,0),[.13,.16,.13],skin);blob(p(0,2.04,0),[.23,.29,.22],skin);blob(p(0,2.27,-.025),[.235,.12,.23],hair);blob(p(-.085,2.08,.19),[.025,.035,.018],[.035,.025,.02]);blob(p(.085,2.08,.19),[.025,.035,.018],[.035,.025,.02]);blob(p(0,1.99,.215),[.035,.045,.035],skin);blob(p(0,1.91,.205),[.07,.018,.015],[.16,.045,.04]);
 // arms
 for(const side of [-1,1]){const sh=p(side*.34,1.58,0),el=p(side*.52,1.18,0),wr=p(side*.58,.84,.02);part(sh,el,[.105*s,.105],cloth);part(el,wr,[.075*s,.075],skin);blob(wr,[.085,.1,.075],skin);}
 // legs and feet

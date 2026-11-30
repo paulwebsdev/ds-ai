@@ -49,6 +49,9 @@ py -3 -m paul_ai inspect-project projects/my-first-story
 ## Local Studio Shell (Phase 1)
 Open `studio/app.html` in a current Chrome or Edge browser to create, save, close, reopen, browse and back up projects on this device. Projects are stored in the browser's IndexedDB database; they are not uploaded. Use **Export backup** or **Export all projects** before clearing browser data or switching browsers. Import a `.paulfilm.json` backup to restore a project. Studio settings are stored locally too. This is a browser-based local workspace, not a packaged Windows desktop installer.
 
+## Story & Screenplay Studio (Phase 6)
+Open `studio/screenplay-studio.html` from the dashboard. Create a three-act story outline, manage a cast linked to Character Library IDs, write scene headings and action, add dialogue with emotion and parentheticals, and plan storyboard panels with shot type, camera notes and duration. The workspace autosaves in browser storage and exports portable `.paulstory.json` data plus a formatted screenplay `.txt`. It uses deterministic templates and creator-authored text; it is not an AI story generator and storyboard panels are written shot plans, not generated images. Import story JSON into Project Workspace, and import the matching characters separately so dialogue references validate.
+
 ## Browser workspaces
 Open `studio/dashboard.html` for all creative workspaces. Start with Project Workspace to combine the individual JSON exports into one portable `.paulfilm.json` project bundle. The browser tools are lightweight local HTML prototypes; no external AI APIs or runtime services are used.
 

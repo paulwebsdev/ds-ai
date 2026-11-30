@@ -83,3 +83,6 @@ Open `studio/index.html` directly in a modern browser while online or offline. I
 
 ## Current limitations
 This foundation does not yet generate AI images, neural video, voices, or finished films. The first procedural WebGL2 character preview is now in place, but performance must still be measured on the actual laptop. Rig-to-mesh skinning, joint-driven 3D deformation and movie export remain unfinished. The Phase 4 Animation Studio now plays and edits repeatable actions on a 2D skeleton preview.
+
+## Dialogue & Voice Studio (Phase 7)
+Open `studio/voice-studio.html` from the dashboard. Import screenplay dialogue from a `.paulstory.json` file, preview available browser/system voices, and export a `.paulvoice.json` job. On Windows 10, run `tools/render-voices.ps1` in PowerShell to generate WAV clips using installed Windows System.Speech voices, without a cloud service or paid API. See `docs/PHASE_7_TEST_CHECKLIST.md` for the exact command. The browser preview and PowerShell renderer are separate; voice availability varies by device. This is basic system TTS, not cinematic voice acting, and audio cue JSON does not embed the WAV files.

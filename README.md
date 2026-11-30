@@ -139,3 +139,7 @@ Open `studio/scene-integration-studio.html` from the dashboard. Import a Project
 - **3D Scene Stage** (`studio/3d-scene-stage.html`): native WebGL2 multi-character stage, project/manifest/blocking/track import, orbit/zoom camera, simple environment props, basic procedural motion and PNG still/short sequence export.
 - **Stage safety contract:** `src/paul_ai/stage_3d.py` bounds output width, FPS and frame count; regression tests cover validation.
 - This remains a lightweight procedural stage, not continuous mesh skinning or cinematic rendering. Test on the Lenovo at Low quality and short durations first. See `docs/BATCH_5_PHASES_26_28.md` and `docs/BATCH_5_TEST_CHECKLIST.md`.
+
+
+## Combined release sprint integration foundation
+Open `studio/production-hub.html` from the dashboard to prepare a scene production packet from a project bundle and scene manifest. The Python `paul_ai.production_pipeline` module provides hierarchical rig evaluation, shared-time joint/expression/viseme sampling, and bounded production packet validation. Use low-resource output settings by default. This is an integration foundation; final scene rendering, full mesh skinning, AI generation and target-laptop acceptance remain release gates. See `docs/COMBINED_RELEASE_SPRINT.md`.

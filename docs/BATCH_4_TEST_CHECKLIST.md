@@ -10,3 +10,8 @@
 8. Export a still PNG.
 9. Export a short 480px, 8 FPS PNG sequence (3–5 seconds); allow multiple downloads.
 10. Add the exported frames to Movie Production and test a short WebM assembly.
+
+11. Open Motion Library, import the project and create Walk and Wave clips for a real character ID.
+12. Export the motion library and import its `.paulanim.json` into Scene Performance Studio; verify the matching actor moves.
+13. Open Shot Sequencer, import the project and scene manifest, reorder shots and change a duration.
+14. Add camera/framing notes, export the manifest and reopen it in Scene Render Studio.

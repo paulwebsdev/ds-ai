@@ -58,6 +58,9 @@ Open `studio/project-workspace.html`. Import story, character, environment, scen
 ## 3D Scene Builder (Phase 2)
 Open `studio/scene-builder.html` in a modern browser. It now uses the browser's built-in WebGL renderer (no CDN or external runtime) for a lightweight 3D viewport. It supports cube/sphere/ground-plane primitives, camera orbit/pan/zoom, object selection, ground-plane dragging, position/rotation/scale/color controls, adjustable light/background, grid/axes toggles, Low/Balanced/High preview quality, browser-local scene autosave and `.paulscene.json` import/export. The editor is a primitive-scene foundation, not a complete 3D modelling or movie-rendering application. Run `docs/PHASE_2_TEST_CHECKLIST.md` on the target laptop and record FPS before declaring hardware acceptance.
 
+## Character Library (Phase 3)
+Open `studio/character-library.html` to create and manage reusable character definitions. It includes five starter appearance presets, skin/hair/clothing colours, hair style, body build, height, story role, continuity notes, safe duplication, browser-local persistence, single-character JSON import/export and full-library backup. The Python character contract validates identity and appearance data and creates scene-placement records that reference a character definition instead of copying it. The 2D library illustration is a design aid, not a 3D rigged model.
+
 ## Rig Workshop
 Open `studio/rig-workshop.html` to create a 20-bone humanoid skeleton, link it to a character ID, pose joints, and export rig + pose JSON. Import that JSON into Project Workspace. This is rig metadata and a skeleton preview; mesh skinning and 3D deformation are not implemented yet.
 

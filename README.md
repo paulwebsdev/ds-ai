@@ -46,6 +46,9 @@ py -3 -m paul_ai inspect-project projects/my-first-story
 - `assets/` — approved reusable assets
 - `exports/` — rendered output
 
+## Local Studio Shell (Phase 1)
+Open `studio/app.html` in a current Chrome or Edge browser to create, save, close, reopen, browse and back up projects on this device. Projects are stored in the browser's IndexedDB database; they are not uploaded. Use **Export backup** or **Export all projects** before clearing browser data or switching browsers. Import a `.paulfilm.json` backup to restore a project. Studio settings are stored locally too. This is a browser-based local workspace, not a packaged Windows desktop installer.
+
 ## Browser workspaces
 Open `studio/dashboard.html` for all creative workspaces. Start with Project Workspace to combine the individual JSON exports into one portable `.paulfilm.json` project bundle. The browser tools are lightweight local HTML prototypes; no external AI APIs or runtime services are used.
 

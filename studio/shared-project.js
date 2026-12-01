@@ -44,6 +44,8 @@
     project.audio_cues ||= [];
     project.production_manifests ||= [];
     project.assets ||= [];
+    project.scene_blockings ||= [];
+    project.series ||= [];
     return project;
   }
   async function list() {
@@ -81,7 +83,7 @@
     if (!Array.isArray(items)) items = [items];
     return update(project => {
       if (!Array.isArray(project[collection])) throw new Error('Unknown project collection: ' + collection);
-      const key = idKey || ({ characters: 'character_id', environments: 'environment_id', scenes: 'scene_id', animation_tracks: 'track_id', rigs: 'rig_id', poses: 'pose_id', audio_cues: 'cue_id', assets: 'asset_id' })[collection];
+      const key = idKey || ({ characters: 'character_id', environments: 'environment_id', scenes: 'scene_id', animation_tracks: 'track_id', rigs: 'rig_id', poses: 'pose_id', audio_cues: 'cue_id', assets: 'asset_id', scene_blockings: 'layout_id', series: 'series_id' })[collection];
       if (!key) throw new Error('An ID field is required for this collection.');
       for (const item of items) {
         if (!item || typeof item !== 'object' || !item[key]) throw new Error('Imported item is missing ' + key + '.');

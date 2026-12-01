@@ -94,6 +94,8 @@ The first working product will use procedural 3D construction, reusable characte
 **Limitations:** this is basic system text-to-speech, not cinematic voice acting. Browser preview is not guaranteed offline, Windows voice availability varies, and the actual PowerShell renderer still needs testing on the target Lenovo. Emotion is retained as metadata and does not guarantee expressive delivery. WAV files are generated separately and are not embedded in the project JSON.
 **Exit check:** import screenplay dialogue, preview a local voice, render WAV clips with the Windows script, play the WAVs, and attach their references to a project.
 
+**Integration update (Batch 3):** Voice Studio now connects to the active local project, can load screenplay dialogue automatically, and saves exported cue metadata into the project's `audio_cues` collection. Lip-sync Studio restores project cues and persists generated viseme tracks into `animation_tracks`. Audio & Performance Studio restores saved cues/viseme tracks and includes project IDs and cue metadata in its timeline export. This is timing-by-text estimation, not phoneme recognition; audio files remain local and must be selected again for mixing after a page reload.
+
 ### Phase 8 — Lip-sync
 - Map dialogue timing or supplied audio timing to mouth visemes.
 - Start with manual timing and simple timing assistance.

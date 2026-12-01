@@ -290,3 +290,5 @@ The remaining roadmap is being executed as one coordinated release sprint rather
 - JavaScript syntax validation passed for the updated workspace.
 - **Remaining Batch 1 work:** migrate each individual creative workspace to read/write the shared project store directly, add cross-workspace validation and migration handling, and test the full flow in a real browser on the target Lenovo. Until those integrations are done, some tools still require JSON/ZIP export and import.
 
+- Further Batch 1 integrations: added a reusable browser-only shared project bridge and connected Story & Screenplay, Character Library, Environment Studio, Animation Studio, and Production Hub to the active local project. Successful imports in Project Workspace now autosave to My Projects. See `docs/BATCH_1_SHARED_PROJECT_INTEGRATION.md`.
+- Static JavaScript syntax validation passed for the bridge and all updated workspaces. End-to-end browser and Lenovo testing remains outstanding; legacy studio localStorage content is retained as fallback and may require an explicit save/import to migrate.

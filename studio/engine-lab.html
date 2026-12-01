@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1020"><title>PAUL 3D Engine Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f7f8ff;font:14px system-ui,sans-serif}header{padding:16px 20px;background:#111a2e;border-bottom:1px solid #2b3853;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:.08em}.brand b{color:#9c8cff}.tag{font-size:11px;color:#b9b0ff}.wrap{max-width:1100px;margin:auto;padding:20px}.intro h1{margin:0 0 5px;font-size:clamp(25px,5vw,38px)}.intro p{color:#aebbd1;line-height:1.5;margin:0 0 16px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:14px}.card{background:#151e32;border:1px solid #2b3853;border-radius:16px;overflow:hidden}.stagehead{padding:13px 16px;border-bottom:1px solid #2b3853;font-size:12px;letter-spacing:.08em;color:#c6d0e3}.stage{height:590px;position:relative;background:radial-gradient(ellipse at 50% 70%,#3d4a68,transparent 50%),linear-gradient(155deg,#273752,#10182a);touch-action:none}.stage canvas{width:100%;height:100%;display:block}.controls{padding:15px}.controls h2{margin:0 0 5px;font-size:19px}.muted{color:#aebbd1;font-size:12px;line-height:1.5;margin:0 0 14px}.field{margin:12px 0}.field label{display:block;color:#d5dced;font-size:12px;margin-bottom:6px}select,input{width:100%;padding:10px;border-radius:9px;border:1px solid #3b4a68;background:#0e1729;color:#fff;font:inherit}input[type=color]{height:42px;padding:4px}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:1px solid #455577;background:#25324d;color:#fff;padding:10px;border-radius:9px;font-weight:700;width:100%;margin-top:7px}.primary{background:#7867ed;border-color:#9589ff}.notice{margin-top:12px;padding:11px;border-radius:9px;background:#10192b;color:#c6d0e3;font-size:12px;line-height:1.5}.footer{color:#8795af;font-size:11px;line-height:1.5;margin-top:16px}@media(max-width:760px){.layout{grid-template-columns:1fr}.stage{height:470px}.wrap{padding:15px 12px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body>
+<header><div class="brand">PAUL <b>AI</b> STUDIOS</div><div class="tag">PAUL 3D ENGINE · EXPERIMENTAL LAB</div></header>
+<main class="wrap"><div class="intro"><h1>PAUL 3D Engine</h1><p>This is the first separate test room for our own character engine. Turn the character, change basic materials and test the new skeleton movements.</p></div>
+<div class="layout"><section class="card"><div class="stagehead">LIVE 3D CHARACTER PREVIEW</div><div class="stage" id="stage"></div></section>
+<aside class="card controls"><h2>Character test controls</h2><p class="muted">Changes update the test character in the preview.</p>
+<div class="field"><label>Skin tone</label><input type="color" id="skin" value="#b87958"></div>
+<div class="row"><div class="field"><label>Shirt colour</label><input type="color" id="shirt" value="#6656a8"></div><div class="field"><label>Trousers</label><input type="color" id="trousers" value="#283650"></div></div>
+<div class="field"><label>Movement</label><select id="motion"><option value="idle">Idle</option><option value="walk">Walk</option><option value="wave">Wave</option><option value="talk">Talk</option><option value="dance">Dance</option></select></div>
+<button class="btn primary" id="play">▶ Play movement</button><button class="btn" id="stop">■ Reset pose</button><button class="btn" id="turn">↻ Turn character</button>
+<div class="notice" id="status">Engine version 0.1.0 · Skeleton rig loaded. This is an early technical prototype, not the final character quality.</div>
+<div class="footer">Next engine work: sculpted human proportions, detailed facial geometry, hairstyles, clothing layers, facial controls, character saving and scene integration.</div>
+</aside></div></main>
+<script type="module">
+import * as THREE from 'three';
+import { createHumanoidRig, PAUL_ENGINE_VERSION } from './engine/paul3d-engine.js';
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,1.05,5.2);
+scene.add(new THREE.HemisphereLight(0xe4edff,0x4d3d50,2.1));const key=new THREE.DirectionalLight(0xffe1c7,3.0);key.position.set(-3,5,5);key.castShadow=true;scene.add(key);const fill=new THREE.DirectionalLight(0x91a6ff,1.2);fill.position.set(4,2,-3);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(2,48),new THREE.MeshStandardMaterial({color:0x34415e,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.02;floor.receiveShadow=true;scene.add(floor);
+let character;let clock=new THREE.Clock();let elapsed=0;let motion='idle';let rotating=false;let turn=0;
+function rebuild(){if(character)scene.remove(character);character=createHumanoidRig(THREE,{skin:document.getElementById('skin').value,shirt:document.getElementById('shirt').value,trousers:document.getElementById('trousers').value,scale:1.0});character.position.y=-.72;scene.add(character);document.getElementById('status').textContent='Engine version '+PAUL_ENGINE_VERSION+' · Rig created with '+Object.keys(character.userData.paulRig.bones).length+' named bones.'}
+['skin','shirt','trousers'].forEach(id=>document.getElementById(id).addEventListener('input',rebuild));
+document.getElementById('motion').onchange=e=>{motion=e.target.value;elapsed=0};
+document.getElementById('play').onclick=()=>{motion=document.getElementById('motion').value;elapsed=0;rotating=true};
+document.getElementById('stop').onclick=()=>{rotating=false;motion='idle';character.userData.paulRig.reset()};
+document.getElementById('turn').onclick=()=>{turn+=Math.PI/3;character.rotation.y=turn};
+let dragging=false,lastX=0;renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;turn+=(e.clientX-lastX)*.012;lastX=e.clientX;character.rotation.y=turn});renderer.domElement.addEventListener('pointerup',()=>dragging=false);
+new ResizeObserver(()=>{renderer.setSize(stage.clientWidth,stage.clientHeight);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix()}).observe(stage);
+rebuild();
+function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;if(character){character.userData.paulRig.playMotion(motion,elapsed);if(rotating)character.rotation.y+=dt*.35}renderer.render(scene,camera)}frame();
+</script></body></html>

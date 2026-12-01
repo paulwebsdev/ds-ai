@@ -310,3 +310,11 @@ The shared browser-only project bridge now also connects the 3D Scene Stage, Sce
 - 3D Character Animator loads the active project's character appearance, rig, pose and joint tracks. Preset/imported tracks and saved poses sync back to the same project while portable JSON export remains available.
 - Implementation details and first-use checks: `docs/BATCH_2_CHARACTER_ANIMATION_INTEGRATION.md`.
 - Static JavaScript syntax checks passed. Browser end-to-end and low-end Lenovo performance checks remain release gates.
+
+
+## Batch 2 integration progress — character, animation and environment
+
+- Rig Workshop and 3D Character Animator share active-project rig, pose, character appearance and animation data.
+- Animation Studio restores saved project tracks and synchronizes edits; Environment Studio restores and saves reusable environments through My Projects.
+- Character edits preserve rig and voice-profile references. See `docs/BATCH_2_COMPLETION.md` for implementation and verification notes.
+- Static JavaScript checks passed. Real-browser workflow and Lenovo performance checks remain required before device QA sign-off.

@@ -302,3 +302,11 @@ The shared browser-only project bridge now also connects the 3D Scene Stage, Sce
 **Batch 1 status:** implementation and static JavaScript syntax checks are complete for the shared bridge and connected workspaces. The project data stays in the browser's IndexedDB; no server upload or external AI API is used. Existing localStorage series records remain available and gain a stable ID when next saved. Older projects are normalized with empty optional collections.
 
 **Remaining release gate (not a code batch):** open the deployed site in the target browser, create a test project, save a screenplay/character/environment/animation/scene manifest/blocking layout, reopen it in the Stage and Shot Sequencer, then export and re-import a `.paulfilm.json` backup. Browser storage behavior, visual rendering and performance still need real-device verification on the Lenovo. Batch 1 is code-complete, but this manual end-to-end check is not claimed as passed.
+
+
+## Recent integration progress — Batch 2
+
+- Rig Workshop is connected to the active local project: it loads a saved character rig/pose, writes rig and pose edits into project collections, and links the rig ID back to the character.
+- 3D Character Animator loads the active project's character appearance, rig, pose and joint tracks. Preset/imported tracks and saved poses sync back to the same project while portable JSON export remains available.
+- Implementation details and first-use checks: `docs/BATCH_2_CHARACTER_ANIMATION_INTEGRATION.md`.
+- Static JavaScript syntax checks passed. Browser end-to-end and low-end Lenovo performance checks remain release gates.

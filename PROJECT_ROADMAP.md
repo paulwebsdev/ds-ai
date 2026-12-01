@@ -272,3 +272,12 @@ The remaining roadmap is being executed as one coordinated release sprint rather
 **Remaining within these batches:** improve visual character/environment quality, strengthen facial and body performance, refine asset/prop rendering, and verify the full project → Production Hub → Stage ZIP → Movie Production flow on the target Windows laptop.
 
 **Exit checks:** dialogue subtitles appear at the right scene offset; audio cue filenames prefill the correct soundtrack timing; rig and animation references remain valid; stage ZIP imports without manual extraction; no existing project or export workflow regresses. Real browser and target-device checks are still required before marking these batches fully complete.
+
+
+### Batch 6–7 continuation — integrated scene performance and movie handoff
+- Stage blocking placements apply position and Euler rotation; procedural idle/walk/run/wave/turn/dance/fight motion fills bones without explicit joint tracks, while explicit joint tracks take precedence.
+- Character Library appearance settings and environment prop kinds now influence Stage rendering.
+- Procedural faces support approximate viseme mouth shapes, expression-driven smile/brow cues and numeric blink tracks.
+- Stage ZIP dialogue/audio cue metadata now feeds both Movie Production and Movie Assembly. Both can import subtitle cues; Movie Assembly draws timed subtitles in preview and WebM export and can prefill local voice-file cue timing by filename.
+- Movie Assembly backups preserve subtitle and cue metadata. Audio recordings and source image media remain local and are reselected when restoring a timeline.
+- Browser syntax checks have passed. Full visual, audio and export verification on the target laptop remains outstanding; this is not yet a full skinned-mesh or cinematic renderer.

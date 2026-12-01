@@ -32,7 +32,8 @@
   </div>
   <div class="group"><h3>Characters in this scene</h3><div id="sceneCast" style="display:flex;gap:8px;flex-wrap:wrap;color:#aebbd1;font-size:12px">No characters added yet.</div></div>
   <div class="grid2"><button class="primary" id="previewScene" style="margin-top:0">Preview scene setup</button><button class="secondary" id="saveScene" style="margin-top:0">Save scene</button></div>
-  <p class="footer">Scene setups are saved on this device for now. This is the first scene-building layer; full multi-character acting, dialogue voices, camera shots and movie export are still being built.</p>
+  <div class="group"><h3>Scene library</h3><div class="grid2"><select id="savedSceneChoice"><option value="">Choose a saved scene…</option></select><button class="secondary" id="loadScene" style="margin:0">Load scene</button></div></div>
+  <p class="footer">Each character can have their own action and dialogue line. Scene setups are saved on this device. Full character-to-character 3D interaction, recorded voices and movie export are still being developed.</p>
 </section>
 </main>
 <script type="module">
@@ -134,10 +135,15 @@ function renderSceneCast(){
   sceneCastBox.innerHTML='';
   if(!sceneCast.length){sceneCastBox.textContent='No characters added yet.';return}
   sceneCast.forEach((item,i)=>{
-    const chip=document.createElement('span');chip.style.cssText='display:inline-flex;gap:8px;align-items:center;padding:8px 10px;background:#222e49;border:1px solid #3b4a6a;border-radius:9px;color:#f7f8ff';
-    const name=document.createElement('span');name.textContent=item.name;
-    const remove=document.createElement('button');remove.className='small';remove.textContent='×';remove.title='Remove '+item.name;remove.style.padding='2px 7px';remove.onclick=()=>{sceneCast.splice(i,1);renderSceneCast()};
-    chip.append(name,remove);sceneCastBox.appendChild(chip);
+    const card=document.createElement('div');card.style.cssText='width:100%;padding:12px;background:#10182b;border:1px solid #34415d;border-radius:10px;margin:4px 0';
+    const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px';
+    const name=document.createElement('strong');name.textContent=item.name;
+    const remove=document.createElement('button');remove.className='small';remove.textContent='Remove';remove.onclick=()=>{sceneCast.splice(i,1);renderSceneCast()};
+    top.append(name,remove);
+    const row=document.createElement('div');row.className='grid2';
+    const action=document.createElement('select');action.innerHTML='<option value="idle">Stand / idle</option><option value="walk">Walk</option><option value="wave">Wave</option><option value="talk">Talk</option><option value="dance">Dance</option>';action.value=item.action||'idle';action.onchange=()=>item.action=action.value;
+    const line=document.createElement('input');line.placeholder='Character dialogue…';line.value=item.dialogue||'';line.maxLength=400;line.oninput=()=>item.dialogue=line.value;
+    row.append(action,line);card.append(top,row);sceneCastBox.appendChild(card);
   });
 }
 function applyCharacterConfig(saved){
@@ -180,12 +186,24 @@ document.getElementById('saveScene').onclick=()=>{
   const data={name:document.getElementById('sceneName').value.trim()||'Untitled scene',location:sceneLocation.value,dialogue:document.getElementById('sceneDialogue').value,cast:sceneCast.map(x=>({...x})),updatedAt:new Date().toISOString()};
   let all=[];try{all=JSON.parse(localStorage.getItem('paulStudioScenes')||'[]')}catch{}
   const index=all.findIndex(x=>x.name===data.name);if(index>=0)all[index]=data;else all.push(data);
-  localStorage.setItem('paulStudioScenes',JSON.stringify(all));
+  localStorage.setItem('paulStudioScenes',JSON.stringify(all));refreshSavedScenes();
   document.getElementById('sceneStatus').textContent='✓ Scene saved on this device.';
+};
+function refreshSavedScenes(){
+  const select=document.getElementById('savedSceneChoice'), all=(()=>{try{return JSON.parse(localStorage.getItem('paulStudioScenes')||'[]')}catch{return []}})(), current=select.value;
+  select.innerHTML='<option value="">Choose a saved scene…</option>';
+  all.forEach((s,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=s.name;select.appendChild(o)});
+  if(current!==''&&all[Number(current)])select.value=current;
+}
+document.getElementById('loadScene').onclick=()=>{
+  const all=(()=>{try{return JSON.parse(localStorage.getItem('paulStudioScenes')||'[]')}catch{return []}})(), i=Number(document.getElementById('savedSceneChoice').value), saved=all[i];
+  if(!saved){document.getElementById('sceneStatus').textContent='Choose a saved scene first.';return}
+  document.getElementById('sceneName').value=saved.name||'Untitled scene';sceneLocation.value=saved.location||'studio';document.getElementById('sceneDialogue').value=saved.dialogue||'';
+  sceneCast.splice(0,sceneCast.length,...(saved.cast||[]).map(x=>({...x})));renderSceneCast();applyLocation();document.getElementById('sceneStatus').textContent='✓ '+saved.name+' loaded.';
 };
 document.getElementById('save').addEventListener('click',()=>setTimeout(refreshSceneCharacters,0));
 document.getElementById('library').addEventListener('click',()=>setTimeout(refreshSceneCharacters,0));
-refreshSceneCharacters();applyLocation();
+refreshSceneCharacters();refreshSavedScenes();applyLocation();
 
 const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(stage);const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(importedMixer)importedMixer.update(dt);animateBuiltIn(dt);renderer.render(scene,camera)}animate();
 </script></body></html>

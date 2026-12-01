@@ -1,59 +1,52 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PAUL AI STUDIOS — Movie Maker</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAUL AI STUDIOS — Home</title>
 <style>
-:root{color-scheme:dark;--bg:#0b111b;--panel:#151f2d;--line:#2a3a50;--text:#eef4fc;--muted:#aab9cc;--accent:#78c8a2;--blue:#8fc8f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Segoe UI,sans-serif}
-header{padding:38px max(22px,calc((100% - 1080px)/2));background:radial-gradient(ellipse at 75% 0,#24415b,#121d2b 58%,#0b111b);border-bottom:1px solid var(--line)}
-.badge{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}
-h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;margin:9px 0}
-header p{max-width:700px;color:#c0cddd;line-height:1.65;margin:0}
-main{max-width:1080px;margin:auto;padding:26px 18px 50px}
-h2{font-size:22px;margin:30px 0 8px}.intro{color:var(--muted);line-height:1.6;margin:0 0 18px}
-.primary{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px;background:linear-gradient(120deg,#1c3446,#172536);border:1px solid #47708b;border-radius:16px;margin-bottom:24px}
-.primary h2{margin:5px 0}.primary p{color:#c0cddd;margin:4px 0;line-height:1.5}
-.btn{display:inline-block;background:var(--accent);color:#092016;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
-.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;min-height:145px;transition:.15s}
-.card:hover{transform:translateY(-2px);border-color:var(--blue);background:#1a2a3c}
-.step{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.card h3{font-size:18px;margin:8px 0}.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
-.note{padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);line-height:1.6;margin-top:18px}
-details{margin-top:30px;border:1px solid var(--line);border-radius:13px;background:#101a27;padding:15px}
-summary{cursor:pointer;font-weight:750;font-size:17px}
-.advanced{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px}
-.advanced a{color:var(--blue);text-decoration:none;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:13px}
-.advanced a:hover{border-color:var(--blue)}
-footer{color:#7f91a8;font-size:12px;padding:28px 0 0}
-@media(max-width:560px){header{padding:30px 20px}.primary{align-items:flex-start}.btn{width:100%;text-align:center}}
-</style>
-</head>
-<body>
-<header><div class="badge">Your animation workspace</div><h1>PAUL AI STUDIOS</h1><p>Make an animated movie from your story. Start a project, build your characters and scenes, add movement and sound, then assemble your film. You do not need to understand the development batches to use the studio.</p></header>
+:root{color-scheme:dark;--bg:#090f19;--panel:#141f2e;--line:#293b50;--txt:#f4f7fb;--muted:#a9b8ca;--green:#79e0b0;--cyan:#77c9f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,Segoe UI,sans-serif}
+header{padding:34px 20px 28px;background:linear-gradient(130deg,#17394a,#111b2a 65%,#17243a);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto} .brand{color:var(--green);font-size:12px;font-weight:900;letter-spacing:.18em}
+h1{font-size:clamp(30px,6vw,48px);margin:8px 0 4px;letter-spacing:-.04em}header p{color:#c1d0df;margin:0;line-height:1.5}
+main{max-width:1050px;margin:auto;padding:24px 18px 50px}
+.start{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#173b38;border:1px solid #347e68;border-radius:18px;padding:20px;margin-bottom:26px}
+.start .num{font-size:12px;color:var(--green);font-weight:900;letter-spacing:.12em}.start h2{margin:5px 0;font-size:23px}.start p{margin:0;color:#c5d9d4;font-size:14px}
+.btn{display:inline-block;background:var(--green);color:#062219;text-decoration:none;font-weight:900;padding:14px 19px;border-radius:11px;white-space:nowrap}
+h2.section{font-size:22px;margin:28px 0 5px}.hint{color:var(--muted);margin:0 0 16px;font-size:14px}
+.phase{margin:22px 0 28px}.phasehead{display:flex;align-items:center;gap:11px;margin-bottom:12px}.phaseicon{width:42px;height:42px;border-radius:12px;background:#20334a;display:grid;place-items:center;font-size:22px}.phasehead h3{margin:0;font-size:18px}.phasehead p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{display:flex;align-items:center;gap:14px;min-height:92px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:.15s}
+.card:hover{border-color:var(--cyan);transform:translateY(-2px);background:#192a3d}
+.n{flex:0 0 42px;height:42px;border-radius:13px;background:#253d55;color:#bce7ff;display:grid;place-items:center;font-size:20px;font-weight:900}
+.card strong{display:block;font-size:16px}.card small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.35}
+.note{margin-top:25px;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;line-height:1.5}
+details{margin-top:22px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#101925}summary{cursor:pointer;font-weight:800}.advanced{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:13px}.advanced a{color:var(--cyan);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px}
+footer{color:#71849a;font-size:11px;margin-top:24px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.start{align-items:stretch;flex-direction:column}.btn{text-align:center;width:100%}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">YOUR MOVIE-MAKING WORKSPACE</div><h1>PAUL AI STUDIOS</h1><p>Follow the numbered steps below to make your first animated movie.</p></div></header>
 <main>
-<section class="primary">
-<div><div class="step">Start here · Step 1</div><h2>Create or open your movie project</h2><p>This is your project home. Create a project, save your work on this device, and reopen it whenever you return.</p></div>
-<a class="btn" href="app.html">Open My Projects →</a>
-</section>
-<h2>Your movie-making workflow</h2><p class="intro">Follow these steps in order. You can return to any step whenever you need to make changes.</p>
-<div class="grid">
-<a class="card" href="screenplay-studio.html"><div class="step">Step 2 · Story</div><h3>Write your story</h3><p>Create the story, scenes, dialogue and storyboard shot notes.</p></a>
-<a class="card" href="character-library.html"><div class="step">Step 3 · Cast</div><h3>Create characters</h3><p>Design recurring characters and keep their appearance details consistent.</p></a>
-<a class="card" href="environment-studio.html"><div class="step">Step 4 · Locations</div><h3>Build environments</h3><p>Create places such as villages, forests, cities, deserts and fantasy worlds.</p></a>
-<a class="card" href="animation-studio.html"><div class="step">Step 5 · Movement</div><h3>Animate characters</h3><p>Try Idle, Walk, Run, Wave and Turn actions, or edit keyframes.</p></a>
-<a class="card" href="production-hub.html"><div class="step">Step 6 · Prepare</div><h3>Prepare your production</h3><p>Load your project and scene plan, check references and prepare the stage handoff.</p></a>
-<a class="card" href="3d-scene-stage.html"><div class="step">Step 7 · Stage</div><h3>Arrange and preview scenes</h3><p>Place your cast, preview the 3D scene, follow shot cameras and export a frame ZIP.</p></a>
-<a class="card" href="voice-studio.html"><div class="step">Step 8 · Voices</div><h3>Create dialogue audio</h3><p>Preview available device voices and prepare offline voice audio jobs.</p></a>
-<a class="card" href="lipsync-studio.html"><div class="step">Step 9 · Lip-sync</div><h3>Match mouths to dialogue</h3><p>Generate approximate mouth-shape timing from your dialogue and audio duration.</p></a>
-<a class="card" href="audio-performance-studio.html"><div class="step">Step 10 · Sound</div><h3>Arrange sound and music</h3><p>Mix dialogue, music, ambience and effects, then export audio metadata.</p></a>
-<a class="card" href="movie-assembly.html"><div class="step">Step 11 · Final film</div><h3>Assemble your movie</h3><p>Import rendered frames, add audio and subtitles, preview and export a WebM movie.</p></a>
-</div>
-<div class="note"><strong>Important:</strong> This is an early local-first studio. Your project data is saved in this browser, so use the project backup/export option regularly. Some workspaces exchange files using JSON or ZIP exports; they are not yet one automatic, seamless editor. Start with a short test scene before making a long movie. Final rendering is performed by your browser/device, not by the website server.</div>
-<details><summary>Advanced tools and older workspaces</summary><p class="intro">These are supporting tools and earlier prototypes. You can ignore this section when starting your first movie.</p>
-<div class="advanced">
-<a href="project-workspace.html">Project Bundle Workspace</a><a href="scene-integration-studio.html">Scene Integration Studio</a><a href="scene-render-studio.html">Scene Render Studio</a><a href="movie-production.html">Movie Production Editor</a><a href="series-manager.html">Series & Episode Manager</a><a href="3d-character-animator.html">3D Character Animator</a><a href="character-animation-renderer.html">Character Animation Renderer</a><a href="motion-library.html">Motion Library</a><a href="shot-sequencer.html">Shot Sequencer</a><a href="audio-performance-studio.html">Audio & Performance</a><a href="rig-workshop.html">Rig Workshop</a><a href="character-preview.html">3D Character Preview</a><a href="character-workshop.html">Character Workshop</a><a href="environment-workshop.html">Environment Workshop</a><a href="scene-builder.html">Scene Builder</a><a href="frame-renderer.html">Scene Frame Renderer</a><a href="timeline.html">Animation Timeline</a><a href="story-production-assistant.html">Story Production Assistant</a><a href="story-studio.html">Basic Story Studio (legacy)</a><a href="index.html">Graphics / WebGL Test</a>
+<section class="start"><div><div class="num">START HERE · STEP 1</div><h2>📁 Create your movie project</h2><p>Every story, character and scene belongs inside this project.</p></div><a class="btn" href="app.html">CREATE / OPEN PROJECT →</a></section>
+<h2 class="section">Your movie-making steps</h2><p class="hint">Do these in order. Tap a step to open that tool.</p>
+<section class="phase"><div class="phasehead"><div class="phaseicon">📝</div><div><h3>PART 1 — PLAN YOUR MOVIE</h3><p>Prepare the story and the world.</p></div></div><div class="grid">
+<a class="card" href="screenplay-studio.html"><span class="n">2</span><span><strong>Write your story</strong><small>Story, scenes and dialogue</small></span></a>
+<a class="card" href="character-library.html"><span class="n">3</span><span><strong>Create characters</strong><small>Design the people in your movie</small></span></a>
+<a class="card" href="environment-studio.html"><span class="n">4</span><span><strong>Create locations</strong><small>Build villages, rooms and worlds</small></span></a>
+</div></section>
+<section class="phase"><div class="phasehead"><div class="phaseicon">🎬</div><div><h3>PART 2 — MAKE THE SCENES</h3><p>Bring characters and locations together.</p></div></div><div class="grid">
+<a class="card" href="animation-studio.html"><span class="n">5</span><span><strong>Animate characters</strong><small>Make characters walk, run and move</small></span></a>
+<a class="card" href="3d-scene-stage.html"><span class="n">6</span><span><strong>Build and preview scenes</strong><small>Place characters and set up shots</small></span></a>
+</div></section>
+<section class="phase"><div class="phasehead"><div class="phaseicon">🎙️</div><div><h3>PART 3 — ADD SOUND</h3><p>Give your movie voices and audio.</p></div></div><div class="grid">
+<a class="card" href="voice-studio.html"><span class="n">7</span><span><strong>Create character voices</strong><small>Prepare spoken dialogue</small></span></a>
+<a class="card" href="lipsync-studio.html"><span class="n">8</span><span><strong>Sync mouth movements</strong><small>Match mouth shapes to dialogue</small></span></a>
+<a class="card" href="audio-performance-studio.html"><span class="n">9</span><span><strong>Add music and sound effects</strong><small>Arrange the movie soundtrack</small></span></a>
+</div></section>
+<section class="phase"><div class="phasehead"><div class="phaseicon">🏁</div><div><h3>PART 4 — FINISH YOUR MOVIE</h3><p>Put everything together and export.</p></div></div><div class="grid">
+<a class="card" href="movie-assembly.html"><span class="n">10</span><span><strong>Assemble and export movie</strong><small>Join scenes, add subtitles and export video</small></span></a>
+</div></section>
+<div class="note"><strong>Before you start:</strong> This studio is an early local-first version. Your project is saved in this browser, so make regular backups. Start with a 5–10 second test movie at low resolution. Some tools still exchange files manually, and rendering uses your device—not the website server.</div>
+<details><summary>⚙️ Advanced tools (you can ignore these)</summary><div class="advanced">
+<a href="project-workspace.html">Project Bundle Workspace</a><a href="production-hub.html">Production Preparation</a><a href="scene-integration-studio.html">Scene Integration</a><a href="scene-render-studio.html">Scene Render Studio</a><a href="movie-production.html">Movie Production Editor</a><a href="series-manager.html">Series & Episodes</a><a href="3d-character-animator.html">3D Character Animator</a><a href="character-animation-renderer.html">Character Animation Renderer</a><a href="motion-library.html">Motion Library</a><a href="shot-sequencer.html">Shot Sequencer</a><a href="rig-workshop.html">Rig Workshop</a><a href="character-preview.html">3D Character Preview</a><a href="character-workshop.html">Character Workshop</a><a href="environment-workshop.html">Environment Workshop</a><a href="scene-builder.html">Scene Builder</a><a href="frame-renderer.html">Frame Renderer</a><a href="timeline.html">Animation Timeline</a><a href="story-production-assistant.html">Story Assistant</a><a href="story-studio.html">Legacy Story Studio</a>
 </div></details>
-<footer>PAUL AI STUDIOS · Development batches are internal milestones, not steps you need to follow. Features remain subject to testing on your computer.</footer>
+<footer>PAUL AI STUDIOS · The numbered steps are the recommended beginner workflow. Advanced tools are optional.</footer>
 </main></body></html>

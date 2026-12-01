@@ -17,6 +17,7 @@ from .environment import validate_environment
 from .animation import validate_track
 from .rig import validate_rig, validate_pose
 from .story import validate_story
+from .audio import validate_audio_cue
 
 
 def slugify(name: str) -> str:
@@ -109,6 +110,21 @@ def validate_project(data: dict[str, Any]) -> None:
             raise ValueError("Pose references unknown rig: " + str(pose.get("rig_id")))
         rig = next(item for item in rigs if item["rig_id"] == pose["rig_id"])
         validate_pose(rig, pose)
+
+    audio_cues = data.get("audio_cues", [])
+    cue_ids = _unique_ids(audio_cues, "cue_id", "audio cue") if audio_cues else set()
+    dialogue_ids: set[str] = set()
+    if story := data.get("story"):
+        for beat in story.get("scenes", []):
+            for line in beat.get("dialogue", []):
+                if isinstance(line, dict) and isinstance(line.get("dialogue_id"), str):
+                    dialogue_ids.add(line["dialogue_id"])
+    for cue in audio_cues:
+        validate_audio_cue(cue)
+        if cue["character_id"] not in character_ids:
+            raise ValueError("Audio cue references unknown character: " + cue["character_id"])
+        if dialogue_ids and cue["dialogue_id"] not in dialogue_ids:
+            raise ValueError("Audio cue references unknown dialogue: " + cue["dialogue_id"])
 
     tracks = data.get("animation_tracks", [])
     for track in tracks:

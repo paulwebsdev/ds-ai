@@ -15,7 +15,7 @@
 <div class="field"><label>Movement</label><select id="motion"><option value="idle">Idle</option><option value="walk">Walk</option><option value="wave">Wave</option><option value="talk">Talk</option><option value="dance">Dance</option></select></div>
 <button class="btn primary" id="play">▶ Play movement</button><button class="btn" id="stop">■ Reset pose</button><button class="btn" id="turn">↻ Turn character</button>
 <div class="notice" id="status">Engine version 0.1.0 · Skeleton rig loaded. This is an early technical prototype, not the final character quality.</div>
-<div class="footer">Next engine work: sculpted human proportions, detailed facial geometry, hairstyles, clothing layers, facial controls, character saving and scene integration.</div>
+<div class="footer">Prototype controls now include body build, several hair silhouettes and basic expressions. Detailed anatomy, clothing design, character saving and scene integration are still in progress.</div>
 </aside></div></main>
 <script type="module">
 import * as THREE from 'three';
@@ -27,7 +27,7 @@ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,stage.
 scene.add(new THREE.HemisphereLight(0xe4edff,0x4d3d50,2.1));const key=new THREE.DirectionalLight(0xffe1c7,3.0);key.position.set(-3,5,5);key.castShadow=true;scene.add(key);const fill=new THREE.DirectionalLight(0x91a6ff,1.2);fill.position.set(4,2,-3);scene.add(fill);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(2,48),new THREE.MeshStandardMaterial({color:0x34415e,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.02;floor.receiveShadow=true;scene.add(floor);
 let character;let clock=new THREE.Clock();let elapsed=0;let motion='idle';let rotating=false;let turn=0;
-function rebuild(){if(character)scene.remove(character);character=createHumanoidRig(THREE,{skin:document.getElementById('skin').value,shirt:document.getElementById('shirt').value,trousers:document.getElementById('trousers').value,build:document.getElementById('build').value,hairStyle:document.getElementById('hairStyle').value,scale:1.0});character.position.y=0;scene.add(character);document.getElementById('status').textContent='Engine version '+PAUL_ENGINE_VERSION+' · Rig created with '+Object.keys(character.userData.paulRig.bones).length+' named bones.'}
+function rebuild(){if(character)scene.remove(character);character=createHumanoidRig(THREE,{skin:document.getElementById('skin').value,shirt:document.getElementById('shirt').value,trousers:document.getElementById('trousers').value,build:document.getElementById('build').value,hairStyle:document.getElementById('hairStyle').value,scale:1.0});character.position.y=0;scene.add(character);character.userData.paulRig.setExpression(document.getElementById('expression').value);document.getElementById('status').textContent='Engine version '+PAUL_ENGINE_VERSION+' · Rig created with '+Object.keys(character.userData.paulRig.bones).length+' named bones.'}
 ['skin','shirt','trousers'].forEach(id=>document.getElementById(id).addEventListener('input',rebuild));
 ['build','hairStyle'].forEach(id=>document.getElementById(id).addEventListener('change',rebuild));
 document.getElementById('expression').addEventListener('change',e=>character.userData.paulRig.setExpression(e.target.value));

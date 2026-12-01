@@ -39,6 +39,6 @@ $('prepare').onclick=()=>{
 };
 $('export').onclick=()=>{if(!packet)return;const blob=new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(packet.scene_name||'scene').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.paul-production.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('handoff').onclick=()=>{if(!packet||!project||!manifest)return;const data={format:'paul-stage-handoff',format_version:1,project,manifest,production_packet:packet};const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(packet.scene_name||'scene').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.paul-stage-handoff.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-window.PaulProjectBridge?.current().then(p=>{if(p){project=p;say('Loaded active project automatically: '+(p.name||'Untitled')+'. Now load the scene production manifest.','good')}}).catch(()=>{});
+window.PaulProjectBridge?.current().then(p=>{if(p){project=p;manifest=(p.production_manifests||[]).slice(-1)[0]||null;if(manifest)say('Loaded active project and saved scene manifest automatically: '+(p.name||'Untitled')+' · '+(manifest.name||manifest.scene_id)+'. Choose render limits and prepare the packet.','good');else say('Loaded active project automatically: '+(p.name||'Untitled')+'. Create a scene package in Scene Production Studio first.','good')}}).catch(()=>{});
 })();
 </script></body></html>

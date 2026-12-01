@@ -320,3 +320,6 @@ The shared browser-only project bridge now also connects the 3D Scene Stage, Sce
 - Animation Studio restores saved project tracks and synchronizes edits; Environment Studio restores and saves reusable environments through My Projects.
 - Character edits preserve rig and voice-profile references. See `docs/BATCH_2_COMPLETION.md` for implementation and verification notes.
 - Static JavaScript checks passed. Real-browser workflow and Lenovo performance checks remain required before device QA sign-off.
+
+
+**Batch 4 integration update:** Complete Movie Production and Movie Assembly now connect to the active project, persist movie plan/timeline metadata, record successful WebM export details, and enforce a 1,200-frame low-memory safety cap. Source media remains external and must be re-selected after reload. See `docs/BATCH_4_RENDER_EXPORT_FINALIZATION.md`.

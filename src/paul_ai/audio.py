@@ -1,6 +1,7 @@
 """Dialogue, voice-profile and offline audio-render job contracts."""
 from __future__ import annotations
 import uuid
+import math
 from typing import Any
 
 EMOTIONS={"neutral","happy","sad","angry","afraid","excited","whispering","determined","curious","tired"}
@@ -33,3 +34,34 @@ def validate_dialogue_line(line: dict[str, Any]) -> None:
         if key not in line: raise ValueError(f"Dialogue line is missing {key}.")
     if not isinstance(line["text"],str) or not line["text"].strip() or not isinstance(line["visemes"],list): raise ValueError("Dialogue text must be non-empty and visemes must be a list.")
     if line["emotion"] not in EMOTIONS or float(line["start_seconds"])<0: raise ValueError("Invalid dialogue emotion or start time.")
+
+
+def validate_audio_cue(cue: dict[str, Any]) -> None:
+    """Validate a rendered dialogue cue before it enters a project bundle."""
+    required = ("cue_id", "dialogue_id", "character_id", "text", "emotion",
+                "rate", "volume", "output_filename", "start_seconds", "duration_seconds")
+    missing = [key for key in required if key not in cue]
+    if missing:
+        raise ValueError("Audio cue is missing required fields: " + ", ".join(missing))
+    for key in ("cue_id", "dialogue_id", "character_id", "text", "output_filename"):
+        value = cue[key]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Audio cue {key} must be a non-empty string.")
+    filename = cue["output_filename"].replace("\\\\", "/")
+    if filename.startswith("/") or "/" in filename or filename in (".", "..") or ".." in filename:
+        raise ValueError("Audio cue output filename must be a safe filename, not a path.")
+    if cue["emotion"] not in EMOTIONS:
+        raise ValueError("Audio cue has an unsupported emotion.")
+    if not isinstance(cue["rate"], int) or isinstance(cue["rate"], bool) or not -10 <= cue["rate"] <= 10:
+        raise ValueError("Audio cue rate must be an integer from -10 to 10.")
+    if not isinstance(cue["volume"], int) or isinstance(cue["volume"], bool) or not 0 <= cue["volume"] <= 100:
+        raise ValueError("Audio cue volume must be an integer from 0 to 100.")
+    start = cue["start_seconds"]
+    if not isinstance(start, (int, float)) or isinstance(start, bool) or not math.isfinite(start) or start < 0:
+        raise ValueError("Audio cue start_seconds must be finite and non-negative.")
+    duration = cue["duration_seconds"]
+    if duration is not None and (not isinstance(duration, (int, float)) or isinstance(duration, bool) or not math.isfinite(duration) or duration <= 0):
+        raise ValueError("Audio cue duration_seconds must be positive when provided.")
+    profile_id = cue.get("voice_profile_id")
+    if profile_id is not None and (not isinstance(profile_id, str) or not profile_id.strip()):
+        raise ValueError("Audio cue voice_profile_id must be a non-empty string or null.")

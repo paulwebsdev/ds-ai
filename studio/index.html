@@ -15,7 +15,26 @@
 <div id="details" class="tabpage hidden"><div class="group"><h3>Character details</h3><div class="field"><label>Expression</label><select id="expression"><option value="smile">Friendly smile</option><option value="neutral">Neutral</option><option value="sad">Sad</option><option value="angry">Angry</option><option value="surprised">Surprised</option></select></div><div class="field"><label>Eyewear</label><select id="glasses"><option value="none">None</option><option value="round">Round glasses</option><option value="sunglasses">Sunglasses</option></select></div><div class="field"><label>Facial hair</label><select id="beard"><option value="none">None</option><option value="stubble">Light stubble</option><option value="beard">Full beard</option><option value="moustache">Moustache</option></select></div><div class="field"><label>Accessory</label><select id="accessory"><option value="none">None</option><option value="earrings">Earrings</option><option value="necklace">Necklace</option><option value="headband">Headband</option></select></div></div></div>
 <div id="clothes" class="tabpage hidden"><div class="group"><h3>Clothing</h3><div class="field"><label>Outfit style</label><select id="outfit"><option value="casual">Everyday casual</option><option value="smart">Smart / formal</option><option value="traditional">Traditional</option><option value="adventure">Adventure</option><option value="fantasy">Fantasy</option></select></div><div class="grid2"><div class="field"><label>Top colour</label><input type="color" id="topColor" value="#6656a8"></div><div class="field"><label>Trousers / skirt</label><input type="color" id="bottomColor" value="#283650"></div></div><div class="field"><label>Shoes</label><select id="shoes"><option>Trainers</option><option>Boots</option><option>Smart shoes</option><option>Sandals</option></select></div></div></div>
 <button class="primary" id="save">Save character</button><button class="secondary" id="library">My characters <span id="count">(0)</span></button><div class="saved" id="message" aria-live="polite"></div><div class="footer">Save characters on this device. Facial expressions, eyewear, accessories and outfit details are now part of the character builder.</div>
-</aside></div></main>
+</aside></div>
+<section class="card" style="margin-top:18px;padding:18px">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+    <div><h2 style="margin:0 0 4px">Movie Scene Workshop</h2><p class="sub" style="margin:0">Choose a place, add saved characters and write what happens in this scene.</p></div>
+    <span id="sceneStatus" style="font-size:12px;color:#a9e7c5">Scene not saved yet</span>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="field"><label>Scene name</label><input id="sceneName" value="My first scene" maxlength="60"></div>
+    <div class="field"><label>Location</label><select id="sceneLocation"><option value="studio">Studio</option><option value="village">Village</option><option value="city">Modern city</option><option value="home">Home interior</option><option value="forest">Forest</option><option value="fantasy">Fantasy world</option></select></div>
+  </div>
+  <div class="field"><label>What happens in this scene?</label><textarea id="sceneDialogue" rows="3" maxlength="1200" placeholder="Write the action or dialogue for this scene..." style="width:100%;padding:11px;border-radius:9px;border:1px solid #394763;background:#0e1628;color:white;font:inherit;resize:vertical"></textarea></div>
+  <div class="grid2">
+    <div class="field"><label>Add a saved character</label><select id="sceneCharacter"><option value="">Choose a character…</option></select></div>
+    <div class="field" style="display:flex;align-items:end"><button class="secondary" id="addSceneCharacter" style="margin:0">＋ Add to scene</button></div>
+  </div>
+  <div class="group"><h3>Characters in this scene</h3><div id="sceneCast" style="display:flex;gap:8px;flex-wrap:wrap;color:#aebbd1;font-size:12px">No characters added yet.</div></div>
+  <div class="grid2"><button class="primary" id="previewScene" style="margin-top:0">Preview scene setup</button><button class="secondary" id="saveScene" style="margin-top:0">Save scene</button></div>
+  <p class="footer">Scene setups are saved on this device for now. This is the first scene-building layer; full multi-character acting, dialogue voices, camera shots and movie export are still being built.</p>
+</section>
+</main>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -100,5 +119,73 @@ for(const key of ['height','build','headSize']){const el=document.getElementById
 sw.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.color===saved.skin));
 update();document.getElementById('message').textContent='✓ '+saved.name+' loaded. You can edit and save it again.';
 };count();
+
+const sceneCast=[];
+const sceneLocation=document.getElementById('sceneLocation');
+const sceneCharacter=document.getElementById('sceneCharacter');
+const sceneCastBox=document.getElementById('sceneCast');
+function refreshSceneCharacters(){
+  const list=getSaved(), current=sceneCharacter.value;
+  sceneCharacter.innerHTML='<option value="">Choose a character…</option>';
+  list.forEach((item,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=item.name||('Character '+(i+1));sceneCharacter.appendChild(o)});
+  if(current!==''&&list[Number(current)])sceneCharacter.value=current;
+}
+function renderSceneCast(){
+  sceneCastBox.innerHTML='';
+  if(!sceneCast.length){sceneCastBox.textContent='No characters added yet.';return}
+  sceneCast.forEach((item,i)=>{
+    const chip=document.createElement('span');chip.style.cssText='display:inline-flex;gap:8px;align-items:center;padding:8px 10px;background:#222e49;border:1px solid #3b4a6a;border-radius:9px;color:#f7f8ff';
+    const name=document.createElement('span');name.textContent=item.name;
+    const remove=document.createElement('button');remove.className='small';remove.textContent='×';remove.title='Remove '+item.name;remove.style.padding='2px 7px';remove.onclick=()=>{sceneCast.splice(i,1);renderSceneCast()};
+    chip.append(name,remove);sceneCastBox.appendChild(chip);
+  });
+}
+function applyCharacterConfig(saved){
+  Object.keys(state).forEach(k=>{if(saved[k]!==undefined)state[k]=saved[k]});
+  document.getElementById('name').value=saved.name||'My character';
+  for(const key of ['gender','age','face','hair','hairColor','eyeColor','topColor','bottomColor','outfit','expression','glasses','beard','accessory','shoes']){
+    const el=document.getElementById(key);if(el&&saved[key]!==undefined)el.value=saved[key]
+  }
+  for(const key of ['height','build','headSize']){const el=document.getElementById(key);if(el&&saved[key]!==undefined)el.value=saved[key]}
+  sw.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.color===saved.skin));
+  update();
+}
+document.getElementById('addSceneCharacter').onclick=()=>{
+  const i=Number(sceneCharacter.value), list=getSaved();
+  if(sceneCharacter.value===''||!list[i]){document.getElementById('sceneStatus').textContent='Save a character and select it first.';return}
+  if(sceneCast.some(x=>x.name===list[i].name)){document.getElementById('sceneStatus').textContent='That character is already in this scene.';return}
+  sceneCast.push({...list[i]});renderSceneCast();document.getElementById('sceneStatus').textContent=list[i].name+' added to the scene.';
+};
+function applyLocation(){
+  const looks={
+    studio:['#202d49','#10182b','#253653'],
+    village:['#765b43','#293b37','#78664a'],
+    city:['#34445e','#111b31','#34445e'],
+    home:['#6d594f','#28202a','#6a5549'],
+    forest:['#24483d','#101f26','#31513d'],
+    fantasy:['#4a356a','#171b3c','#51416f']
+  };
+  const v=looks[sceneLocation.value]||looks.studio;
+  stage.style.background='radial-gradient(ellipse at 50% 70%,'+v[2]+' 0,transparent 48%),linear-gradient(160deg,'+v[0]+','+v[1]+' 70%)';
+  floor.material.color.set(v[2]);
+}
+sceneLocation.addEventListener('change',applyLocation);
+document.getElementById('previewScene').onclick=()=>{
+  applyLocation();
+  if(sceneCast.length){applyCharacterConfig(sceneCast[0]);document.getElementById('message').textContent='Previewing '+sceneCast[0].name+' in '+sceneLocation.options[sceneLocation.selectedIndex].text+'.'}
+  else document.getElementById('message').textContent='Choose a saved character and add them to this scene first.';
+  document.getElementById('sceneStatus').textContent='Scene setup preview updated.';
+};
+document.getElementById('saveScene').onclick=()=>{
+  const data={name:document.getElementById('sceneName').value.trim()||'Untitled scene',location:sceneLocation.value,dialogue:document.getElementById('sceneDialogue').value,cast:sceneCast.map(x=>({...x})),updatedAt:new Date().toISOString()};
+  let all=[];try{all=JSON.parse(localStorage.getItem('paulStudioScenes')||'[]')}catch{}
+  const index=all.findIndex(x=>x.name===data.name);if(index>=0)all[index]=data;else all.push(data);
+  localStorage.setItem('paulStudioScenes',JSON.stringify(all));
+  document.getElementById('sceneStatus').textContent='✓ Scene saved on this device.';
+};
+document.getElementById('save').addEventListener('click',()=>setTimeout(refreshSceneCharacters,0));
+document.getElementById('library').addEventListener('click',()=>setTimeout(refreshSceneCharacters,0));
+refreshSceneCharacters();applyLocation();
+
 const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(stage);const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(importedMixer)importedMixer.update(dt);animateBuiltIn(dt);renderer.render(scene,camera)}animate();
 </script></body></html>

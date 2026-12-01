@@ -19,11 +19,15 @@ export function createHumanoidRig(THREE, options = {}) {
     shirt = '#6656a8',
     trousers = '#283650',
     scale = 1,
+    height = 1,
+    build = 'average',
+    hairStyle = 'fringe',
   } = options;
 
   const root = new THREE.Group();
   root.name = 'PaulCharacterRoot';
-  root.scale.setScalar(scale);
+  const buildWidth = build === 'slim' ? 0.90 : build === 'broad' ? 1.13 : 1;
+  root.scale.set(scale * buildWidth, scale * height, scale);
 
   const bones = {};
   const makeBone = (name, position, parent) => {
@@ -63,8 +67,8 @@ export function createHumanoidRig(THREE, options = {}) {
   const positions = [], normals = [], uvs = [], skinIndices = [], skinWeights = [], indices = [];
   const rings = 28, around = 32;
   const profile = [
-    [-0.12, 0.19, 0.115], [0.02, 0.22, 0.13], [0.20, 0.245, 0.14],
-    [0.38, 0.30, 0.145], [0.52, 0.27, 0.13], [0.62, 0.12, 0.09]
+    [-0.12, 0.19 * buildWidth, 0.115], [0.02, 0.22 * buildWidth, 0.13], [0.20, 0.245 * buildWidth, 0.14],
+    [0.38, 0.30 * (build === 'broad' ? 1.12 : buildWidth), 0.145], [0.52, 0.27 * buildWidth, 0.13], [0.62, 0.12, 0.09]
   ];
   const sampleProfile = (t) => {
     const p = t * (profile.length - 1), i = Math.min(profile.length - 2, Math.floor(p));
@@ -180,7 +184,44 @@ export function createHumanoidRig(THREE, options = {}) {
   addFaceSphere('NoseTip', new THREE.SphereGeometry(0.043, 16, 12), skinMaterial, [0, -0.045, 0.245], [1.0, 0.72, 0.85]);
   addFaceSphere('Mouth', new THREE.SphereGeometry(0.055, 16, 12), lipMaterial, [0, -0.125, 0.205], [1.15, 0.22, 0.35]);
   addFaceSphere('HairCap', new THREE.SphereGeometry(0.258, 24, 18), hairMaterial, [0, 0.205, -0.005], [1.02, 0.56, 1.0]);
-  addFaceSphere('HairFringe', new THREE.SphereGeometry(0.17, 20, 14), hairMaterial, [0, 0.145, 0.17], [1.1, 0.36, 0.45]);
+  if (hairStyle === 'fringe' || hairStyle === 'short') {
+    addFaceSphere('HairFringe', new THREE.SphereGeometry(0.17, 20, 14), hairMaterial, [0, 0.145, 0.17], [1.1, 0.36, 0.45]);
+  }
+  if (hairStyle === 'curly') {
+    for (let i = 0; i < 13; i++) {
+      const a = (i / 13) * Math.PI * 2;
+      addFaceSphere('Curl' + i, new THREE.SphereGeometry(0.075, 12, 10), hairMaterial,
+        [Math.cos(a) * 0.19, 0.19 + Math.sin(a) * 0.055, Math.sin(a) * 0.19],
+        [1, 1, 1]);
+    }
+  }
+  if (hairStyle === 'long') {
+    for (const side of [-1, 1]) {
+      const lock = addFaceSphere('LongHair' + side, new THREE.SphereGeometry(0.105, 16, 12), hairMaterial,
+        [side * 0.205, -0.12, -0.015], [0.9, 2.25, 0.95]);
+    }
+  }
+  if (hairStyle === 'ponytail') {
+    addFaceSphere('Ponytail', new THREE.SphereGeometry(0.105, 16, 12), hairMaterial, [0, -0.015, -0.27], [0.9, 1.8, 0.9]);
+  }
+
+  const faceParts = {};
+  head.traverse(obj => { if (obj.isMesh) faceParts[obj.name] = obj; });
+  let currentExpression = 'neutral';
+  const setExpression = (name = 'neutral') => {
+    currentExpression = name;
+    const mouth = faceParts.Mouth;
+    const leftBrow = faceParts.Brow-1;
+    const rightBrow = faceParts.Brow1;
+    if (mouth) {
+      mouth.scale.y = name === 'happy' ? 0.34 : name === 'sad' ? 0.16 : name === 'surprised' ? 0.75 : 0.22;
+      mouth.scale.x = name === 'happy' ? 1.45 : name === 'surprised' ? 0.7 : 1.15;
+    }
+    if (leftBrow && rightBrow) {
+      leftBrow.rotation.z = name === 'sad' ? -0.18 : name === 'angry' ? 0.22 : 0;
+      rightBrow.rotation.z = name === 'sad' ? 0.18 : name === 'angry' ? -0.22 : 0;
+    }
+  };
 
   const bindPose = () => {
     Object.values(bones).forEach(b => b.rotation.set(0, 0, 0));
@@ -223,7 +264,9 @@ export function createHumanoidRig(THREE, options = {}) {
   };
 
   root.userData.paulRig = {
-    bones, skeleton, torso, headMesh,
+    bones, skeleton, torso, headMesh, faceParts,
+    setExpression,
+    get expression() { return currentExpression; },
     playMotion(name, time = 0) { (motions[name] || motions.idle)(time); },
     reset: bindPose,
     motions: Object.keys(motions)

@@ -42,6 +42,7 @@
     project.rigs ||= [];
     project.poses ||= [];
     project.audio_cues ||= [];
+    project.production_manifests ||= [];
     project.assets ||= [];
     return project;
   }

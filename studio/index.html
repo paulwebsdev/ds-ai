@@ -50,7 +50,7 @@ if(state.expression==='smile'){mouthShape.moveTo(-.105,.015);mouthShape.quadrati
 else if(state.expression==='sad'){mouthShape.moveTo(-.095,-.035);mouthShape.quadraticCurveTo(0,.055,.095,-.035);mouthShape.quadraticCurveTo(0,-.075,-.095,-.035)}
 else if(state.expression==='surprised'){mouthShape.absellipse(0,-.005,.045,.065,0,Math.PI*2,false,0)}
 else{mouthShape.moveTo(-.09,0);mouthShape.quadraticCurveTo(0,-.018,.09,0);mouthShape.quadraticCurveTo(0,-.045,-.09,0)}
-const mouth=new THREE.Mesh(new THREE.ShapeGeometry(mouthShape,16),lip);mouth.position.set(0,.835,.305*hs);rig.add(mouth);
+const mouth=new THREE.Mesh(new THREE.ShapeGeometry(mouthShape,16),lip);mouth.position.set(0,.835,.305*hs);rig.add(mouth);parts.mouth=mouth;
 if(state.expression==='angry'){parts['brow-1'].rotation.z=-.22;parts['brow1'].rotation.z=.22}
 if(state.expression==='sad'){parts['brow-1'].rotation.z=.16;parts['brow1'].rotation.z=-.16}
 if(state.glasses!=='none'){const frame=mat('#25232a',.35,.45);for(const side of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.09,.012,8,28),frame);ring.position.set(side*.135,1.04,.315*hs);rig.add(ring);if(state.glasses==='sunglasses'){const lens=new THREE.Mesh(new THREE.CircleGeometry(.078,24),mat('#202a42',.2));lens.position.set(side*.135,1.04,.31*hs);rig.add(lens)}}const bridge=new THREE.Mesh(new THREE.BoxGeometry(.09,.012,.015),frame);bridge.position.set(0,1.04,.32*hs);rig.add(bridge)}

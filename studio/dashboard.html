@@ -7,6 +7,34 @@
 .workspace{height:calc(100vh - 60px);min-height:650px;display:grid;grid-template-columns:275px minmax(300px,1fr) 260px;grid-template-rows:minmax(0,1fr) 190px;gap:10px;padding:10px}.left,.right,.viewport,.timeline{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0;overflow:hidden}.left,.right{overflow:auto;padding:12px}.sectionhead{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:900;margin:4px 0 10px}.accordion{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0d1723;overflow:hidden}.accordion summary{list-style:none;cursor:pointer;padding:12px;font-weight:800;display:flex;justify-content:space-between}.accordion summary::-webkit-details-marker{display:none}.accordion summary:after{content:'＋';color:var(--green)}.accordion[open] summary:after{content:'−'}.body{padding:0 11px 12px}.field{margin:9px 0}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.field input,.field textarea,.field select{width:100%;background:#09121d;border:1px solid #30465e;color:white;border-radius:7px;padding:9px}.field textarea{min-height:76px;resize:vertical}.row{display:flex;gap:7px}.row>*{flex:1;min-width:0}.viewport{display:flex;flex-direction:column;background:#080f18}.viewbar{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:800}.viewbar span:last-child{color:var(--muted);font-weight:500}.stage{flex:1;min-height:0;background:#050a11}.stage iframe{width:100%;height:100%;border:0;background:#101a28}.viewcontrols{height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid var(--line)}.viewcontrols button{min-width:70px}.right .field{margin:10px 0}.hint{font-size:11px;color:var(--muted);line-height:1.5}.timeline{grid-column:1/4;padding:12px;display:flex;flex-direction:column}.timelinehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.timelinehead b{font-size:13px}.tracks{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px;flex:1}.clip{min-width:145px;max-width:220px;flex:1;background:#1a2b40;border:1px solid #3a536e;border-radius:9px;padding:10px;text-align:left}.clip.active{border:2px solid var(--green);background:#1c3a3a}.clip b{display:block;font-size:12px}.clip small{display:block;color:var(--muted);margin-top:5px}.empty{color:var(--muted);font-size:12px;padding:12px;border:1px dashed #344b62;border-radius:8px}.hidden{display:none}
 @media(max-width:900px){.workspace{height:auto;min-height:calc(100vh - 60px);grid-template-columns:1fr 1fr;grid-template-rows:minmax(420px,55vh) auto 170px}.viewport{grid-column:1/3;grid-row:1}.left{grid-column:1;grid-row:2}.right{grid-column:2;grid-row:2}.timeline{grid-column:1/3;grid-row:3}.top{padding:0 10px}.brand{font-size:12px}.status{display:none}}
 @media(max-width:560px){.workspace{display:flex;flex-direction:column;padding:7px;gap:8px}.viewport{height:48vh;min-height:330px;order:0}.left{order:1}.right{order:2}.timeline{height:165px;order:3}.projectname{max-width:115px}.topright button{padding:8px;font-size:11px}.top{height:56px}.workspace{min-height:calc(100vh - 56px)}}
+
+/* PAUL AI STUDIOS — integrated animation-editor layout */
+.studio-tools{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:7px 10px;background:#0c1724;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.studio-tools button{white-space:nowrap;padding:7px 10px;font-size:11px;border-radius:7px;background:#16283a}
+.studio-tools button.active{background:#75e2b2;color:#062419;border-color:#75e2b2}
+.viewport:fullscreen{width:100vw;height:100vh;border:0;border-radius:0}
+.viewport:fullscreen .stage{min-height:0}
+.workspace.focus-mode{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 175px}
+.workspace.focus-mode>.left,.workspace.focus-mode>.right{display:none}
+.workspace.focus-mode>.viewport{grid-column:1;grid-row:1}
+.workspace.focus-mode>.timeline{grid-column:1;grid-row:2}
+.workspace.focus-mode .studio-tools{justify-content:center}
+.left{scrollbar-width:thin;scrollbar-color:#38516a transparent}
+.accordion{transition:border-color .15s}
+.accordion[open]{border-color:#45617d}
+.accordion summary{position:sticky;top:0;background:#0d1723;z-index:1}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #75e2b2;outline-offset:1px}
+button:focus-visible{outline:2px solid #75e2b2;outline-offset:2px}
+@media(max-width:560px){
+ .studio-tools{position:sticky;top:0;z-index:4;padding:7px;gap:5px}
+ .studio-tools button{padding:8px 9px}
+ .workspace.focus-mode{display:flex}
+ .workspace.focus-mode .viewport{height:72vh}
+ .workspace.focus-mode .timeline{height:155px}
+ .viewbar{height:38px}
+ .viewcontrols{height:46px}
+ .left,.right{max-height:none}
+}
 </style></head><body>
 <header class="top"><div class="brand">PAUL <span>AI</span> STUDIOS</div><div class="topright"><span class="status" id="saveStatus">Loading project…</span><input class="projectname" id="projectName" aria-label="Project name" placeholder="Movie title"><button id="saveBtn" class="primary">Save</button><button id="exportBtn">Export project</button></div></header>
 <main class="workspace">
@@ -53,6 +81,19 @@ $('villageStarter').onclick=async()=>{if(!confirm('Create a new short village mo
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(project.name||'paul-ai-project').replace(/[^a-z0-9-_]+/gi,'-')+'.paulfilm.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status('Project backup exported')};
 $('refreshPreview').onclick=()=>syncPreview('PAUL_STUDIO_REFRESH');$('previewPlay').onclick=()=>syncPreview('PAUL_STUDIO_PLAY');$('previewStop').onclick=()=>syncPreview('PAUL_STUDIO_STOP');
 window.addEventListener('message',event=>{if(event.data?.type!=='PAUL_STUDIO_SCENE_ENDED')return;const index=project?.scenes?.findIndex(scene=>scene.scene_id===event.data.scene_id)??-1;const next=project?.scenes?.[index+1];if(next){selected=next.scene_id;render();status('Playing next scene: '+(next.name||'Untitled scene'));syncPreview('PAUL_STUDIO_REFRESH');setTimeout(()=>syncPreview('PAUL_STUDIO_PLAY'),450)}else{status('✓ Movie preview complete — all scenes played.');}});
+
+/* Integrated tool dock and stage controls */
+const toolDock=document.createElement('nav');toolDock.className='studio-tools';toolDock.setAttribute('aria-label','Editor tools');
+const toolMap=[['Story','📖'],['Scenes','🎬'],['Characters','🧍'],['Actions','🏃'],['Dialogue','💬'],['Emotions','😊'],['Camera','🎥'],['Sound','🎵'],['Editing','✂️']];
+toolMap.forEach(([name,icon],i)=>{const b=document.createElement('button');b.type='button';b.textContent=icon+' '+name;b.addEventListener('click',()=>{const panel=document.querySelectorAll('.left .accordion')[i];if(!panel)return;document.querySelectorAll('.left .accordion').forEach(x=>{if(x!==panel)x.open=false});panel.open=true;document.querySelectorAll('.studio-tools button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(innerWidth<=900)panel.scrollIntoView({behavior:'smooth',block:'nearest'});});toolDock.appendChild(b)});
+const view=document.querySelector('.viewport');view.insertBefore(toolDock,view.querySelector('.viewbar'));
+const fullscreen=document.createElement('button');fullscreen.type='button';fullscreen.textContent='⛶ Full screen';fullscreen.title='Expand the 3D stage';fullscreen.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await view.requestFullscreen()}catch(e){status('Full screen is unavailable in this browser',true)}});
+const focus=document.createElement('button');focus.type='button';focus.textContent='◫ Focus';focus.title='Hide side panels and expand the stage';focus.addEventListener('click',()=>{document.querySelector('.workspace').classList.toggle('focus-mode');focus.textContent=document.querySelector('.workspace').classList.contains('focus-mode')?'▣ Exit focus':'◫ Focus'});
+const bar=document.querySelector('.viewbar');bar.append(fullscreen,focus);
+const home=document.createElement('button');home.type='button';home.textContent='Editor home';home.addEventListener('click',()=>{document.querySelector('.workspace').classList.remove('focus-mode');focus.textContent='◫ Focus';document.querySelectorAll('.left .accordion').forEach(x=>x.open=false);document.querySelector('.left .accordion').open=true;});
+toolDock.insertBefore(home,toolDock.firstChild);
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('saveBtn').click()}if(e.key==='Escape')document.querySelector('.workspace').classList.remove('focus-mode')});
+
 init().catch(e=>status('Could not load project: '+e.message,true));
 })();
 </script></body></html>

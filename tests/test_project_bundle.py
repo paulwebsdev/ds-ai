@@ -86,6 +86,19 @@ class ProjectBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "start_seconds"):
             validate_project(project)
 
+
+    def test_rejects_windows_path_in_audio_filename(self):
+        from paul_ai.audio import new_audio_cue
+        from paul_ai.character import new_character
+        project = new_project("Audio film")
+        character = new_character("Amara")
+        project["characters"].append(character)
+        cue = new_audio_cue("dialogue-1", character["character_id"], "Go!", "go.wav")
+        cue["output_filename"] = r"..\\outside.wav"
+        project["audio_cues"].append(cue)
+        with self.assertRaisesRegex(ValueError, "safe filename"):
+            validate_project(project)
+
     def test_accepts_legacy_v1_project_shape(self):
         project = new_project("Legacy")
         for key in ("story", "characters", "environments", "animation_tracks", "audio_cues", "assets", "export"):

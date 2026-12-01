@@ -22,6 +22,15 @@ Connect character performance, screenplay dialogue, audio cue metadata, rigged s
 
 The ZIP does not contain audio recordings. Audio files stay on the user's computer and must be selected in Movie Production. Subtitle duration is estimated when screenplay/audio timing is missing. If scenes are reordered after import, users should review subtitle and soundtrack offsets.
 
+
+## Additional Batch 6–7 improvements
+- Stage blocking placements now apply all three actor position coordinates and actor Euler rotation to the articulated skeleton.
+- When a character has no explicit joint track for a bone, the Stage supplies lightweight procedural blocking motion for idle, walk, run, wave, turn, dance and fight actions. Explicit joint tracks take precedence for the matching bone.
+- Stage actors use Character Library appearance data (skin, hair, clothing colour, height and broad/average/slim build).
+- Environment props render according to their stored kind (vegetation, buildings, furniture, water/terrain, rocks, decorations or primitive geometry).
+- Movie Assembly now imports Stage ZIP dialogue cues as timed subtitles, overlays subtitles in preview and WebM export, and matches selected local audio files to cue filenames to prefill scene-relative timing and volume.
+- Movie Assembly timeline backups preserve subtitle cues and audio cue metadata. Media files themselves are still reselected after restoring a backup.
+
 ## Current limitations
 - Stage characters use procedural articulated segments, not continuous skinned character meshes.
 - Face and viseme previews are approximate; this is not phoneme-level alignment.

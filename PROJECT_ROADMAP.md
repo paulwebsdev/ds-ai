@@ -281,3 +281,12 @@ The remaining roadmap is being executed as one coordinated release sprint rather
 - Stage ZIP dialogue/audio cue metadata now feeds both Movie Production and Movie Assembly. Both can import subtitle cues; Movie Assembly draws timed subtitles in preview and WebM export and can prefill local voice-file cue timing by filename.
 - Movie Assembly backups preserve subtitle and cue metadata. Audio recordings and source image media remain local and are reselected when restoring a timeline.
 - Browser syntax checks have passed. Full visual, audio and export verification on the target laptop remains outstanding; this is not yet a full skinned-mesh or cinematic renderer.
+
+## Batch 1 implementation — unified project library bridge
+- Updated `studio/project-workspace.html` to connect to the same IndexedDB project store used by `studio/app.html` (`paul-ai-studios-local`, store `projects`).
+- Project Workspace can list and open saved projects, create a new project, save the combined bundle back into My Projects, and import/export portable `.paulfilm.json` backups.
+- Workspace imports now use a candidate copy so a failed import does not partially mutate the open project. Duplicate IDs are rejected for characters, environments, scenes, rigs, audio cues and animation tracks.
+- Project Workspace restores the last active project when opened from the studio shell, while keeping all data local to the same browser profile.
+- JavaScript syntax validation passed for the updated workspace.
+- **Remaining Batch 1 work:** migrate each individual creative workspace to read/write the shared project store directly, add cross-workspace validation and migration handling, and test the full flow in a real browser on the target Lenovo. Until those integrations are done, some tools still require JSON/ZIP export and import.
+

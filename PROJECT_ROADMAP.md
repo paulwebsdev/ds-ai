@@ -257,3 +257,18 @@ A phase is not complete just because code was added. It must have:
 
 ## Combined release sprint (Batches 6–9 integration)
 The remaining roadmap is being executed as one coordinated release sprint rather than isolated batches. The first integration foundation adds `src/paul_ai/production_pipeline.py` for hierarchical rig evaluation, a shared-time character performance sampler (joint rotations, expressions and visemes), and a bounded production packet builder. `studio/production-hub.html` provides a browser workflow to load the project and scene manifest, inspect cast/rig/shot references, calculate a conservative frame budget and export a packet. Automated tests cover these contracts. Remaining exit gates are live rig-driven stage integration, shot/camera and environment playback, frame/audio/movie pipeline connection, facial-track integration, full regression, browser/hardware validation and Windows packaging. This milestone is not a claim that all release work is complete.
+
+
+## Combined Batches 6–7 — Character, performance and scene-production integration
+
+**Implemented integration milestone:**
+- The Production Hub prepares a single project/scene handoff for the 3D Scene Stage.
+- The 3D Stage evaluates imported humanoid rig hierarchies, base poses and selected joint animation tracks on the shared scene timeline, while following manifest camera shots unless the user manually orbits the camera.
+- The Stage frame-sequence ZIP now carries the scene's selected screenplay dialogue and matching audio-cue metadata in addition to PNG frames, shot data and timing.
+- Movie Production reads the ZIP metadata, imports dialogue as timed subtitles using scene-relative offsets, and matches manually selected audio files to cue filenames to prefill their start times and volume.
+- These handoffs carry metadata only: the actual WAV/MP3 files remain local and must be selected by the user. Missing dialogue timings use a conservative estimated subtitle duration.
+- Character rendering remains articulated procedural geometry rather than continuous skinned meshes. Lip-sync remains approximate, and the WebM exporter still requires browser/hardware validation.
+
+**Remaining within these batches:** improve visual character/environment quality, strengthen facial and body performance, refine asset/prop rendering, and verify the full project → Production Hub → Stage ZIP → Movie Production flow on the target Windows laptop.
+
+**Exit checks:** dialogue subtitles appear at the right scene offset; audio cue filenames prefill the correct soundtrack timing; rig and animation references remain valid; stage ZIP imports without manual extraction; no existing project or export workflow regresses. Real browser and target-device checks are still required before marking these batches fully complete.

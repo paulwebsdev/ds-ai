@@ -100,7 +100,7 @@ export function createHumanoidRig(THREE, options = {}) {
   torsoGeometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWeights, 4));
   torsoGeometry.setIndex(indices);
 
-  const boneList = [hips, spine, chest, neck, head];
+  const boneList = Object.values(bones);
   const torsoMaterial = new THREE.MeshStandardMaterial({
     color: shirt, roughness: 0.78, metalness: 0,
     skinning: true

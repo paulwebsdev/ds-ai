@@ -52,6 +52,40 @@ class ProjectBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown target"):
             validate_project(project)
 
+
+    def test_validates_audio_cue_references_and_safe_filename(self):
+        from paul_ai.audio import new_audio_cue
+        from paul_ai.character import new_character
+        project = new_project("Audio film")
+        character = new_character("Amara")
+        project["characters"].append(character)
+        cue = new_audio_cue("dialogue-1", character["character_id"], "We must go!", "amara.wav")
+        project["audio_cues"].append(cue)
+        validate_project(project)
+
+    def test_rejects_audio_cue_with_unknown_character(self):
+        from paul_ai.audio import new_audio_cue
+        project = new_project("Audio film")
+        project["audio_cues"].append(new_audio_cue("dialogue-1", "missing", "Go!", "go.wav"))
+        with self.assertRaisesRegex(ValueError, "unknown character"):
+            validate_project(project)
+
+    def test_rejects_audio_cue_path_traversal_and_invalid_timing(self):
+        from paul_ai.audio import new_audio_cue
+        from paul_ai.character import new_character
+        project = new_project("Audio film")
+        character = new_character("Amara")
+        project["characters"].append(character)
+        cue = new_audio_cue("dialogue-1", character["character_id"], "Go!", "go.wav")
+        cue["output_filename"] = "../outside.wav"
+        project["audio_cues"].append(cue)
+        with self.assertRaisesRegex(ValueError, "safe filename"):
+            validate_project(project)
+        cue["output_filename"] = "go.wav"
+        cue["start_seconds"] = -1
+        with self.assertRaisesRegex(ValueError, "start_seconds"):
+            validate_project(project)
+
     def test_accepts_legacy_v1_project_shape(self):
         project = new_project("Legacy")
         for key in ("story", "characters", "environments", "animation_tracks", "audio_cues", "assets", "export"):

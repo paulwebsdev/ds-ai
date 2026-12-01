@@ -151,6 +151,37 @@ export function createHumanoidRig(THREE, options = {}) {
   headMesh.castShadow = true;
   head.add(headMesh);
 
+  // First facial pass: layered features attached to the head bone so they
+  // follow head movement. These are deliberately separate meshes for later
+  // eye, mouth and hairstyle customisation.
+  const faceMaterial = new THREE.MeshStandardMaterial({ color: '#fff1df', roughness: 0.48 });
+  const irisMaterial = new THREE.MeshStandardMaterial({ color: '#56372a', roughness: 0.35 });
+  const pupilMaterial = new THREE.MeshStandardMaterial({ color: '#17131a', roughness: 0.2 });
+  const browMaterial = new THREE.MeshStandardMaterial({ color: '#33221f', roughness: 0.9 });
+  const lipMaterial = new THREE.MeshStandardMaterial({ color: '#985b58', roughness: 0.65 });
+  const hairMaterial = new THREE.MeshStandardMaterial({ color: options.hair || '#2b201e', roughness: 0.88 });
+  const addFaceSphere = (name, geometry, material, position, scale3) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = name;
+    mesh.position.set(...position);
+    mesh.scale.set(...scale3);
+    mesh.castShadow = true;
+    head.add(mesh);
+    return mesh;
+  };
+  for (const side of [-1, 1]) {
+    addFaceSphere('EyeWhite' + side, new THREE.SphereGeometry(0.052, 20, 16), faceMaterial, [side * 0.092, 0.065, 0.205], [1.0, 0.78, 0.55]);
+    addFaceSphere('Iris' + side, new THREE.SphereGeometry(0.025, 16, 12), irisMaterial, [side * 0.092, 0.064, 0.232], [1, 1, 0.55]);
+    addFaceSphere('Pupil' + side, new THREE.SphereGeometry(0.012, 12, 10), pupilMaterial, [side * 0.092, 0.064, 0.243], [1, 1, 0.5]);
+    addFaceSphere('Brow' + side, new THREE.SphereGeometry(0.055, 16, 12), browMaterial, [side * 0.095, 0.137, 0.195], [1.15, 0.22, 0.3]);
+    addFaceSphere('Ear' + side, new THREE.SphereGeometry(0.052, 16, 12), skinMaterial, [side * 0.225, -0.005, 0], [0.55, 1.25, 0.75]);
+  }
+  addFaceSphere('NoseBridge', new THREE.SphereGeometry(0.045, 16, 12), skinMaterial, [0, 0.015, 0.218], [0.62, 1.55, 0.72]);
+  addFaceSphere('NoseTip', new THREE.SphereGeometry(0.043, 16, 12), skinMaterial, [0, -0.045, 0.245], [1.0, 0.72, 0.85]);
+  addFaceSphere('Mouth', new THREE.SphereGeometry(0.055, 16, 12), lipMaterial, [0, -0.125, 0.205], [1.15, 0.22, 0.35]);
+  addFaceSphere('HairCap', new THREE.SphereGeometry(0.258, 24, 18), hairMaterial, [0, 0.205, -0.005], [1.02, 0.56, 1.0]);
+  addFaceSphere('HairFringe', new THREE.SphereGeometry(0.17, 20, 14), hairMaterial, [0, 0.145, 0.17], [1.1, 0.36, 0.45]);
+
   const bindPose = () => {
     Object.values(bones).forEach(b => b.rotation.set(0, 0, 0));
   };

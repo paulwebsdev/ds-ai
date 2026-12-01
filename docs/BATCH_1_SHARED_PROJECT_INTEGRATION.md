@@ -8,13 +8,15 @@
 - Character Library writes saved character records into the active project's `characters` collection.
 - Environment Studio writes its environment contract and props into the active project's `environments` collection.
 - Animation Studio writes its joint tracks into the active project's `animation_tracks` collection.
-- Production Hub automatically opens the active project when available; the scene manifest remains a separate handoff until its authoring workspace is migrated.
+- Scene Production Studio opens the active project automatically and saves validated scene manifests in the shared `production_manifests` collection.
+- Production Hub automatically opens the active project and its most recently saved scene manifest.
+- Audio & Performance imports audio cue metadata and lip-sync/performance tracks into the active project's shared collections.
 
 ## Shared project contract
 - Database: `paul-ai-studios-local`
 - Object store: `projects`, keyed by `project_id`
 - Last active project pointer: `localStorage['paul-ai-studios-last-project']`
-- Collections: `characters`, `environments`, `scenes`, `animation_tracks`, `rigs`, `poses`, `audio_cues`, `assets`; story bible stored in `story`.
+- Collections: `characters`, `environments`, `scenes`, `animation_tracks`, `rigs`, `poses`, `audio_cues`, `production_manifests`, `assets`; story bible stored in `story`.
 
 ## Verification
 - JavaScript syntax compilation passed for the shared bridge and all six updated workspaces.

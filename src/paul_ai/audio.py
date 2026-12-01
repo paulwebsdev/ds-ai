@@ -47,7 +47,7 @@ def validate_audio_cue(cue: dict[str, Any]) -> None:
         value = cue[key]
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"Audio cue {key} must be a non-empty string.")
-    filename = cue["output_filename"].replace("\\\\", "/")
+    filename = cue["output_filename"].replace("\\", "/")
     if filename.startswith("/") or "/" in filename or filename in (".", "..") or ".." in filename:
         raise ValueError("Audio cue output filename must be a safe filename, not a path.")
     if cue["emotion"] not in EMOTIONS:
